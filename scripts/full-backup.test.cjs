@@ -140,3 +140,18 @@ test("一鍵複製完整文字，拒絕時相容複製，再失敗則全選並�
   }
  }
 });
+test("技能別名、其他語言、學習開關及舊版備份",async()=>{
+ const {pack,snapshot,restore}=await api;
+ const a=origin(), b=device("dest");
+ const data=await snapshot(a);
+ delete data.learnNames;
+ await restore(b,await pack(data));
+ assert.equal((await snapshot(b)).learnNames,true);
+ data.learnNames=false;
+ Object.assign(data.names[0],{aliases:["簡稱"],other:["別語言"]});
+ await restore(b,await pack(data));
+ assert.equal((await snapshot(b)).learnNames,false);
+ assert.deepEqual((await snapshot(b)).names,data.names);
+ data.names[0].aliases=[{}];
+ await assert.rejects(pack(data));
+});

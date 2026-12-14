@@ -1,3 +1,4 @@
+import names from "../../../services/EffectNameService";
 import React from "react";
 import { Header, Form, Select, Input, TextArea, Checkbox } from "semantic-ui-react";
 import Editor from "react-simple-code-editor";
@@ -10,6 +11,17 @@ import TTSRulesTable from "./Inputs/Table/TTSRulesTable";
 import SpellsUITable from "./Inputs/Table/SpellsUITable";
 import Slider from "./Inputs/Slider";
 import ObjectService from "../../../services/ObjectService";
+
+// 個人和隊伍設定共用搜尋索引，維持原本的選取值與排序。
+function category(path) {
+	const match = /^spells_mode\.(?:party_)?(spell|effect|dot|debuff)s$/.exec(path);
+	return match && (match[1] === "spell" ? "skill" : match[1]);
+}
+
+function searchNames(options, query) {
+	const text = query.trim().toLowerCase();
+	return options.filter(option => option["data-terms"].includes(text));
+}
 
 class Section extends React.Component {
 	constructor() {
@@ -36,7 +48,17 @@ class Section extends React.Component {
 		this.setState(state_data);
 	}
 
+	componentWillUnmount() {
+		if (this.unsubscribe) {
+			this.unsubscribe();
+		}
+	}
+
 	componentDidMount() {
+		if (this.props.data.settings.some(item => category(item.key_path))) {
+			this.unsubscribe = names.subscribe(() => this.forceUpdate());
+		}
+
 		Array.prototype.forEach.call(document.querySelectorAll(".multiple.selection.standalone"), el => {
 			Sortable.create(
 				el,
@@ -76,9 +98,11 @@ class Section extends React.Component {
 
 					const options = (typeof setting_data.options === "function") ? setting_data.options() : setting_data.options;
 
-					setting = <Select fluid labeled multiple={setting_data.multiple || false} search={setting_data.search || false}
+					const group = category(setting_data.key_path);
+
+					setting = <Select fluid labeled multiple={setting_data.multiple || false} search={group ? searchNames : setting_data.search || false}
 						className='standalone'
-						options={options}
+						options={group ? names.options(group, options) : options}
 						defaultValue={value}
 						key_path={setting_data.key_path}
 						id={setting_data.key_path}

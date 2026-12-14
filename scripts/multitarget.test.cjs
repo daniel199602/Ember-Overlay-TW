@@ -52,12 +52,13 @@ const assert = require('node:assert/strict');
   const code = require('@babel/core').transformFileSync(path.join(__dirname,'../src/processors/MessageProcessor.js'), {
     configFile:false, babelrc:false, plugins:['@babel/plugin-transform-modules-commonjs'],
   }).code;
-  const sent = [];
+  const sent = [], learned = [];
   const mocks = {
     '../redux/store/index':{getState:()=>state,dispatch:event=>sent.push(event)},
     '../redux/actions/index':{parseLogLine:event=>event.line[0]},
     '../constants':{},
     '../services/MultiTargetTracker':tracker,
+    '../services/EffectNameService':{collectLogLine:(event,id)=>learned.push([event.line[0],id])},
   };
   const output = {};
   require('node:vm').runInNewContext(code,{exports:output,require:name=>mocks[name],console});
@@ -71,6 +72,7 @@ const assert = require('node:assert/strict');
     assert.equal(rows().length,0);
     assert.equal(tracker.logs[25],1);
     assert.deepEqual(sent,['26']);
+    assert.deepEqual(learned,[['26',state.internal.character_id]]);
   });
   // 依實際羅波那的事件結構重建，測試資料不含原始玩家、伺服器或時間。
   const hit = (code, stamp, id) => {

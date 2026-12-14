@@ -13,7 +13,6 @@ import SampleAggroData from "../../constants/SampleAggroData";
 import TTSService from "../../services/TTSService";
 import TabSyncService from "../../services/TabSyncService";
 import SpellService from "../../services/SpellService";
-import EffectNameService from "../../services/EffectNameService";
 
 import PVPZoneData from "../../constants/PVPZoneData";
 
@@ -277,8 +276,6 @@ function rootReducer(state, action) {
 			break;
 
 		case "parseLogLine":
-			EffectNameService.collectLogLine(action.payload);
-
 			switch (state.internal.mode) {
 				case "stats":
 					TTSService.processLogLine(action.payload, state);

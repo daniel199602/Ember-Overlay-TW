@@ -50,3 +50,30 @@
 		}
 	}
 }
+
+#settings-container #settings-screen .sound-library {
+	.name-controls, .name-record {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding: 10px 0;
+		color: #263b51;
+
+		select {
+			color: #172536;
+			background: #fff;
+			border: 1px solid #9aafc2;
+			border-radius: 4px;
+			padding: 7px;
+		}
+	}
+
+	.name-record {
+		border-top: 1px solid #dce4ec;
+		overflow-wrap: anywhere;
+
+		small { flex: 0 0 110px; }
+		> div:first-of-type { flex: 1 1 145px; }
+	}
+}

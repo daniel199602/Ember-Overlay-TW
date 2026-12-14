@@ -1,3 +1,4 @@
+import EffectNameService from "../services/EffectNameService";
 import store from "../redux/store/index";
 import { parseGameData, parseEnmity, parseAggroList, parseParty, parseLogLine, updateState } from "../redux/actions/index";
 import Constants from "../constants";
@@ -148,6 +149,13 @@ class MessageProcessor {
 
 				if (allowed_codes.indexOf(Number(data.line[0])) === -1) {
 					break;
+				}
+
+				// 名稱學習或設定視窗發生例外時，原本的技能計時及 TTS 仍須收到事件。
+				try {
+					EffectNameService.collectLogLine(data, store.getState().internal.character_id);
+				} catch (error) {
+					console.warn("無法學習技能名稱", error);
 				}
 
 				store.dispatch(parseLogLine(data));

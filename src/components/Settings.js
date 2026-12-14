@@ -54,6 +54,15 @@ class Settings extends React.Component {
 			const path         = `${base_url}/${section_path}`;
 			const title        = LocalizationService.getSettingsSectionText(section_path);
 
+			if (section_path === "custom-css") {
+				nav_links.push(
+					this.props.mode === "spells" && <NavLink key='debuff-display' to={base_url + "/debuff-display"} className='item'>Debuff 監控</NavLink>,
+					<NavLink key='sound-library' to={base_url + "/sound-library"} className='item'>自訂音效庫</NavLink>,
+					<NavLink key='chinese-names' to={base_url + "/chinese-names"} className='item'>技能名稱管理</NavLink>,
+					<NavLink key='backup' to={base_url + "/backup"} className='item'>完整備份與還原</NavLink>,
+				);
+			}
+
 			nav_links.push(
 				<NavLink to={path} className='item' key={section_path}>{title}</NavLink>,
 			);
@@ -72,13 +81,9 @@ class Settings extends React.Component {
 								<Menu vertical id='settings-menu'>
 									{nav_links}
 									<NavLink to={base_url + "/export"} className='item'>{LocalizationService.getSettingsSectionText("export")}</NavLink>
-									<NavLink to={base_url + "/backup"} className='item'>完整備份與還原</NavLink>
 									<NavLink to={base_url + "/about"} className='item'>{LocalizationService.getSettingsSectionText("about")}</NavLink>
 									<NavLink to={base_url + "/streamers"} className='streamers item'>{streamer_text}</NavLink>
 									<NavLink to={base_url + "/donate"} className='item'>Donate</NavLink>
-									{this.props.mode === "spells" && <NavLink to={base_url + "/debuff-display"} className='item'>Debuff 監控</NavLink>}
-									<NavLink to={base_url + "/sound-library"} className='item'>自訂音效庫</NavLink>
-									<NavLink to={base_url + "/chinese-names"} className='item'>中文名稱</NavLink>
 								</Menu>
 							</Grid.Column>
 							<Grid.Column width={13} id='settings-screen'>

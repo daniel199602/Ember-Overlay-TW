@@ -236,14 +236,14 @@ class SoundLibrary extends React.Component {
 					<p>技能冷卻時，依照 TTS 設定的時機播放一次。</p>
 					{!this.props.useTTS && <Message warning>目前個人技能 TTS 已關閉，請先在技能設定開啟。</Message>}
 					{this.soundSelect("default", "共用設定")}
-					{(this.props.skills || []).map(id => this.soundSelect(id, (LocalizationService.getoGCDSkillName(id, "cn") || "技能") + "（" + id + "）"))}
+					{(this.props.skills || []).map(id => this.soundSelect(id, (LocalizationService.getoGCDSkillName(id, "cn") || "技能")))}
 				</Segment>
 				<Segment>
 					<h3>Debuff 音效</h3>
 					<p>啟用多目標追蹤後，DoT 或 Debuff 剩 5 秒時開始循環播放，補上效果後停止。</p>
 					{this.soundSelect("default", "共用設定", true)}
 					{!ids.length && <p>請先在技能設定加入要追蹤的 DoT 或 Debuff。</p>}
-					{ids.map(id => this.soundSelect(id, (LocalizationService.getEffectName(id, "cn") || "效果") + "（" + id + "）", true))}
+					{ids.map(id => this.soundSelect(id, (LocalizationService.getEffectName(id, "cn") || "效果"), true))}
 				</Segment>
 				<Segment>
 					<h3>音檔管理</h3>

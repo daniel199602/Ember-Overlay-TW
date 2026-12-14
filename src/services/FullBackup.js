@@ -73,7 +73,11 @@ function validate(data) {
 	}
 
 	check(object(mode.ui) && object(mode.ui.sections) && object(mode.designer));
-	check(names.every(entry => object(entry) && ["skill", "effect"].includes(entry.type) && typeof entry.en === "string" && typeof entry.act === "string"));
+	// 舊備份只有 act，新版另存其他語言與手動別名。
+	check(data.learnNames === undefined || typeof data.learnNames === "boolean");
+	check(names.every(entry => object(entry) && ["skill", "effect"].includes(entry.type) &&
+		/^[1-9]\d*$/.test(String(entry.id)) && typeof entry.en === "string" && typeof entry.act === "string" &&
+		[entry.other, entry.aliases].every(list => list === undefined || (Array.isArray(list) && list.every(item => typeof item === "string")))));
 	const ids = new Set();
 	for (const clip of clips) {
 		check(object(clip) && typeof clip.id === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(clip.id) && !ids.has(clip.id), "音檔識別碼無效或重複。");
@@ -141,14 +145,15 @@ export async function snapshot(env) {
 
 	return {
 		format,
-		version   : 1,
-		created   : new Date().toISOString(),
+		version    : 1,
+		created    : new Date().toISOString(),
 		settings,
 		clips,
-		display   : JSON.parse(env.storage.getItem(env.keys.display) || "{}"),
-		names     : JSON.parse(env.storage.getItem(env.keys.names) || "[]"),
-		cooldowns : env.readCooldowns(),
-		effects   : env.readEffects(),
+		display    : JSON.parse(env.storage.getItem(env.keys.display) || "{}"),
+		learnNames : env.storage.getItem(env.keys.names + "-enabled") !== "false",
+		names      : JSON.parse(env.storage.getItem(env.keys.names) || "[]"),
+		cooldowns  : env.readCooldowns(),
+		effects    : env.readEffects(),
 	};
 }
 
@@ -180,6 +185,7 @@ async function apply(env, data, webhook) {
 
 	storage.setItem(keys.cooldowns, JSON.stringify(data.cooldowns));
 	storage.setItem(keys.effects, JSON.stringify({ sounds : data.effects, updated : Date.now() }));
+	storage.setItem(keys.names + "-enabled", String(data.learnNames !== false));
 	storage.setItem(keys.names, JSON.stringify(data.names));
 	storage.setItem(keys.display, JSON.stringify(data.display));
 	const settings = { ...data.settings, discord : { ...data.settings.discord, url : webhook } };

@@ -1,3 +1,4 @@
+import names from "../../services/EffectNameService";
 import React from "react";
 import { Container, Segment, Button, Message } from "semantic-ui-react";
 import cache from "localforage";
@@ -17,7 +18,7 @@ function environment() {
 		storage       : window.localStorage,
 		readCooldowns : readCooldownSounds,
 		readEffects   : readEffectSounds,
-		keys          : { cooldowns : cooldownKey, effects : soundsKey, display : displayKey, names : "ember-effect-name-candidates" },
+		keys          : { cooldowns : cooldownKey, effects : soundsKey, display : displayKey, names : names.storageKey },
 	};
 }
 
@@ -25,7 +26,7 @@ function Summary({ data }) {
 	const mode = data.settings.spells_mode;
 	return <div>
 		<p>備份時間 · {new Date(data.created).toLocaleString()}</p>
-		<p>個人技能 {mode.spells.length} · DoT／Debuff {mode.dots.length + mode.debuffs.length} · 中文名稱 {data.names.length} · 音檔 {data.clips.length}</p>
+		<p>個人技能 {mode.spells.length} · DoT／Debuff {mode.dots.length + mode.debuffs.length} · 技能名稱與別名 {data.names.length} · 音檔 {data.clips.length}</p>
 		{data.clips.length > 0 && <details><summary>查看音檔與音量</summary>
 			{data.clips.map(clip => <div key={clip.id} style={{ overflowWrap : "anywhere" }}>{clip.name} · {clip.volume}%</div>)}
 		</details>}
@@ -165,6 +166,7 @@ export default class Backup extends React.Component {
 		this.run(async () => {
 			try {
 				await restore(environment(), result.text);
+				names.reload();
 			} finally {
 				cache.keys().then(keys => this.update({ previous : keys.includes(previousKey) })).catch(() => {});
 			}
@@ -189,7 +191,7 @@ export default class Backup extends React.Component {
 				<h3>完整備份與還原</h3>
 				<p>目前位置 · {window.location.origin}</p>
 				<p>在原本的 ACT 設定視窗建立備份並一鍵複製，再到新網址的 ACT 設定視窗貼上還原。</p>
-				<p>包含主設定、中文名稱、Debuff 顯示、自訂音效、音量和技能配對。保留目的端 Discord Webhook，不搬移戰鬥紀錄與 ACT 視窗位置。</p>
+				<p>包含主設定、技能名稱與別名、Debuff 顯示、自訂音效、音量和技能配對。保留目的端 Discord Webhook，不搬移戰鬥紀錄與 ACT 視窗位置。</p>
 				<Button primary disabled={busy} onClick={() => this.run(async () => this.preview(await pack(await snapshot(environment())), false))}>建立完整備份</Button>
 				<Button disabled={busy} onClick={() => this.input.current.click()}>匯入舊版 JSON 檔</Button>
 				<input ref={this.input} hidden type='file' accept='.json,application/json' onChange={this.choose}/>
