@@ -1,6 +1,7 @@
 import store from "../redux/store/index";
 import { parseGameData, parseEnmity, parseAggroList, parseParty, parseLogLine, updateState } from "../redux/actions/index";
 import Constants from "../constants";
+import tracker from "../services/MultiTargetTracker";
 
 class MessageProcessor {
 	processMessage(e) {
@@ -46,6 +47,16 @@ class MessageProcessor {
 			].indexOf(type) === -1
 		) {
 			return;
+		}
+
+		// 25、261 等事件不在原版 LogLine 白名單內。旁路讀取，避免額外 dispatch 或改動 TTS。
+		if (tracker.enabled) {
+			try {
+				tracker.handleMessage(type, data, store.getState());
+			} catch (error) {
+				tracker.setEnabled(false);
+				console.warn("多目標追蹤已停用", error);
+			}
 		}
 
 		let state_data;

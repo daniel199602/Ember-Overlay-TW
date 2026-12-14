@@ -27,8 +27,8 @@ class UsageService {
 		);
 	}
 
-	usingLog(mode, settings) {
-		return (mode === "spells" || Boolean(this.usingLogTTS(settings)));
+	usingLog(_mode, _settings) {
+		return true;
 	}
 
 	usingLogTTS(settings) {

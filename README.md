@@ -1,4 +1,18 @@
-# FFXIV Ember Overlay & Spell Timers
+# Ember-Overlay-TW
+
+[技能監控](https://daniel199602.github.io/Ember-Overlay-TW/?mode=spells) · [設定](https://daniel199602.github.io/Ember-Overlay-TW/?mode=spells#/settings/debuff-display) · [授權](LICENSE)
+
+在 ACT 的 OverlayPlugin 中新增技能視窗並貼上技能監控連結。換用新網址後請重新確認設定和音效，舊網址的資料不會自動移轉。
+
+這是 [GoldenChrysus 的 FFXIV Ember Overlay](https://github.com/GoldenChrysus/ffxiv-ember-overlay) 的**非官方繁體中文修改版**，由 [daniel199602](https://github.com/daniel199602/Ember-Overlay-TW) 獨立維護。感謝 Patrick Golden 及原專案貢獻者。
+
+2026-12-14 修改內容包括繁體中文技能搜尋、多目標 DoT／Debuff 計時、分級光暈、自訂音效庫及冷卻音效。Boss 退場與可選取性仍需實戰驗證。多目標追蹤預設關閉，可在技能模式的「設定 → Debuff 監控」開啟。
+
+程式碼沿用 [GPL-3.0-only](LICENSE)。請參閱[修改與署名說明](pages-draft/NOTICE.md)。以下保留原作者文件，其中的網站、贊助和支援連結屬於上游專案。
+
+---
+
+## FFXIV Ember Overlay & Spell Timers
 Powerful, data-focused DPS overlay and spell timers for Final Fantasy XIV. Can be used with the [OverlayPlugin](https://github.com/ngld/OverlayPlugin/releases) and [ACTWebSocket](https://github.com/ZCube/ACTWebSocket) plugins for [Advanced Combat Tracker](https://advancedcombattracker.com/download.php).
 
 ### Updated for Dawntrail.

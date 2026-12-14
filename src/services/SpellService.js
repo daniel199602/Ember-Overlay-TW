@@ -6,6 +6,7 @@ import SkillData from "../constants/SkillData";
 import PVPZoneData from "../constants/PVPZoneData";
 
 import LocalizationService from "./LocalizationService";
+import CooldownSound from "./CooldownSound";
 import TTSService from "./TTSService";
 
 class SpellService {
@@ -15,7 +16,7 @@ class SpellService {
 	settings = {};
 
 	stop() {
-		this.spells = {};
+		this.resetAllSpells();
 	}
 
 	setSettings(use_tts, party_use_tts, tts_trigger, warning_threshold, tts_on_effect, party_tts_on_effect, party_tts_on_skill) {
@@ -155,6 +156,7 @@ class SpellService {
 	}
 
 	resetAllSpells() {
+		CooldownSound.stop();
 		this.spells = {};
 	}
 
@@ -244,7 +246,20 @@ class SpellService {
 
 		this.tts_log[log_key] = time;
 
-		TTSService.saySpell(key, this.spells[key].id, this.spells[key].type, this.spells[key].name);
+		// 在原版已標記播報完成後才替換聲音，不另設冷卻計時器。
+		const spell = this.spells[key];
+		// 個人 DoT／Debuff 到期只由多目標面板處理。即使靜音、轉場或手動取消，
+		// 都不可從原本的歸零或提前警告路徑再補播一次語音。
+		if (!spell.party && (spell.dot || spell.debuff || ["dot", "debuff"].includes(spell.subtype))) {
+			return;
+		}
+
+		const speak = () => TTSService.saySpell(key, spell.id, spell.type, spell.name);
+		if (spell.type === "skill" && !spell.party) {
+			CooldownSound.notify(spell.id, speak);
+		} else {
+			speak();
+		}
 	}
 
 	processProcTTS(key) {

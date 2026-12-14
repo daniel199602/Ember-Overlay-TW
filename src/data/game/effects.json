@@ -1011,7 +1011,8 @@
 				"en" : "Fight or Flight",
 				"de" : "Verwegenheit",
 				"fr" : "Combat acharné",
-				"jp" : "ファイト・オア・フライト"
+				"jp" : "ファイト・オア・フライト",
+				"cn" : "戰逃反應"
 			}
 		}
 	},
@@ -3523,7 +3524,8 @@
 				"en" : "Circle of Scorn",
 				"de" : "Kreis der Verachtung",
 				"fr" : "Cercle du destin",
-				"jp" : "サークル・オブ・ドゥーム"
+				"jp" : "サークル・オブ・ドゥーム",
+				"cn" : "厄運流轉"
 			}
 		}
 	},
@@ -31790,7 +31792,8 @@
 				"en" : "Death's Design",
 				"de" : "Architekt des Todes",
 				"fr" : "Dessein de la Camarde",
-				"jp" : "デスデザイン"
+				"jp" : "デスデザイン",
+				"cn" : "死亡烙印"
 			}
 		}
 	},
@@ -31822,7 +31825,8 @@
 				"en" : "Enhanced Gibbet",
 				"de" : "Richten",
 				"fr" : "Gibet amélioré",
-				"jp" : "ジビトゥ効果アップ"
+				"jp" : "ジビトゥ効果アップ",
+				"cn" : "絞決效果提高"
 			}
 		}
 	},
@@ -31838,7 +31842,8 @@
 				"en" : "Enhanced Gallows",
 				"de" : "Hängen",
 				"fr" : "Potence améliorée",
-				"jp" : "ギャロウズ効果アップ"
+				"jp" : "ギャロウズ効果アップ",
+				"cn" : "縊殺效果提高"
 			}
 		}
 	},
@@ -31884,7 +31889,8 @@
 				"en" : "Immortal Sacrifice",
 				"de" : "Totenopfer",
 				"fr" : "Offrande à la Mort",
-				"jp" : "死の供物"
+				"jp" : "死の供物",
+				"cn" : "死亡祭品"
 			}
 		}
 	},
@@ -31962,7 +31968,8 @@
 				"en" : "Crest of Time Borrowed",
 				"de" : "Schutzwappen",
 				"fr" : "Blason protecteur",
-				"jp" : "守護のクレスト"
+				"jp" : "守護のクレスト",
+				"cn" : "守護紋"
 			}
 		}
 	},
@@ -31994,7 +32001,8 @@
 				"en" : "Arcane Circle",
 				"de" : "Arkaner Kreis",
 				"fr" : "Cercle arcanique",
-				"jp" : "アルケインサークル"
+				"jp" : "アルケインサークル",
+				"cn" : "神秘環"
 			}
 		}
 	},
@@ -32010,7 +32018,8 @@
 				"en" : "Circle of Sacrifice",
 				"de" : "Kreis des Blutes",
 				"fr" : "Cercle sacrificiel",
-				"jp" : "供儀のサークル"
+				"jp" : "供儀のサークル",
+				"cn" : "祭祀環"
 			}
 		}
 	},
@@ -36470,7 +36479,8 @@
 				"en" : "Bloodsown Circle",
 				"de" : "Opfergeist",
 				"fr" : "Guide du rite sacrificiel",
-				"jp" : "死の供儀"
+				"jp" : "死の供儀",
+				"cn" : "死亡祭祀"
 			}
 		}
 	},
@@ -46392,7 +46402,8 @@
 				"en" : "Goring Blade Ready",
 				"de" : "Gewetzte Klinge",
 				"fr" : "Lame étripante préparée",
-				"jp" : "ゴアブレード実行可"
+				"jp" : "ゴアブレード実行可",
+				"cn" : "瀝血劍預備"
 			}
 		}
 	},
@@ -46562,7 +46573,8 @@
 				"en" : "Executioner",
 				"de" : "Henkerssense",
 				"fr" : "Bourreau",
-				"jp" : "処刑人"
+				"jp" : "処刑人",
+				"cn" : "處刑人"
 			}
 		}
 	},
@@ -46578,7 +46590,8 @@
 				"en" : "Perfectio Occulta",
 				"de" : "Perfectio occulta",
 				"fr" : "Perfectio occulta",
-				"jp" : "ペルフェクティオ待機"
+				"jp" : "ペルフェクティオ待機",
+				"cn" : "補完"
 			}
 		}
 	},
@@ -47297,7 +47310,8 @@
 				"en" : "Ideal Host",
 				"de" : "Lemurenschleier",
 				"fr" : "Linceul du lémure préparé",
-				"jp" : "レムールシュラウド実行可"
+				"jp" : "レムールシュラウド実行可",
+				"cn" : "夜遊魂衣預備"
 			}
 		}
 	},

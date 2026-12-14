@@ -41,7 +41,7 @@ env:
 
 jobs:
   build_staging:
-    if: ${{ github.ref == 'refs/heads/staging' }}
+    if: ${{ github.repository == 'GoldenChrysus/ffxiv-ember-overlay' && github.ref == 'refs/heads/staging' }}
     runs-on: ubuntu-latest
     environment: staging
     steps:
@@ -49,7 +49,7 @@ jobs:
         uses: GoldenChrysus/autobuilder@0.1.9
 
   build_production:
-    if: ${{ github.ref == 'refs/heads/master' }}
+    if: ${{ github.repository == 'GoldenChrysus/ffxiv-ember-overlay' && github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-latest
     environment: production
     steps:

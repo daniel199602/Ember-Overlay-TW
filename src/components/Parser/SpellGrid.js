@@ -47,7 +47,7 @@ class SpellGrid extends EmberComponent {
 	}
 
 	render() {
-		const overlay_info = (this.state.active) ? "" : <OverlayInfo mode='spells' settings={this.props.settings}/>;
+		const overlay_info = (this.state.active || this.props.hasDebuffs) ? "" : <OverlayInfo mode='spells' settings={this.props.settings}/>;
 		const row_limit    = this.props.settings.spells_per_row;
 		const uuid         = this.props.settings.uuid || "default";
 		const width        = (100 / row_limit);
@@ -83,6 +83,7 @@ class SpellGrid extends EmberComponent {
 			classes.push("draggable");
 		}
 
+		delete props.hasDebuffs;
 		delete props.spells;
 		delete props.encounter;
 		delete props.settings;

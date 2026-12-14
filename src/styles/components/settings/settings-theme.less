@@ -4,3 +4,49 @@
 @import "../../themes/variables/ffxiv-classic.less";
 @import "../../themes/variables/ffxiv-clear-blue.less";
 @import "common/settings.less";
+
+// 設定主題會強制套用淺色文字。音效庫的白底區塊必須同時指定字色，避免反白才能閱讀。
+#settings-container #settings-screen .section-container.sound-library .ui.segment {
+	background: #fff;
+	color: #172536;
+	padding: 16px 20px;
+
+	h3, h4, label {
+		color: #172536 !important;
+		margin-top: 0;
+	}
+
+	h3 {
+		font-size: 18px;
+		margin-bottom: 6px;
+	}
+
+	p {
+		color: #42546a !important;
+		line-height: 1.6;
+	}
+
+	.sound-choice {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		padding: 8px 0;
+		border-top: 1px solid #dce4ec;
+
+		span {
+			flex: 1 1 160px;
+			overflow-wrap: anywhere;
+		}
+
+		select {
+			flex: 1 1 55%;
+			min-width: 0;
+			max-width: 100%;
+			color: #172536;
+			background: #f6f9fc;
+			border: 1px solid #9aafc2;
+			border-radius: 4px;
+			padding: 7px;
+		}
+	}
+}

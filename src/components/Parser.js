@@ -96,6 +96,7 @@ class Parser extends React.Component {
 
 			body {
 				zoom: ${zoom};
+				--ember-zoom: ${zoom};
 				display: ${display};
 			}
 
@@ -111,7 +112,7 @@ class Parser extends React.Component {
 				opacity: ${opacity};
 			}
 
-			.resizeHandle {
+			.resizeHandle:not(.mode-spells) {
 				background-image: url("img/handle.png");
 			}
 

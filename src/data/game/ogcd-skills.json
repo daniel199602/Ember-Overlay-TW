@@ -65,7 +65,8 @@
 				"en" : "Fight or Flight",
 				"de" : "Verwegenheit",
 				"fr" : "Combat acharné",
-				"jp" : "ファイト・オア・フライト"
+				"jp" : "ファイト・オア・フライト",
+				"cn" : "戰逃反應"
 			}
 		}
 	},
@@ -102,7 +103,8 @@
 				"en" : "Circle of Scorn",
 				"de" : "Kreis der Verachtung",
 				"fr" : "Cercle du destin",
-				"jp" : "サークル・オブ・ドゥーム"
+				"jp" : "サークル・オブ・ドゥーム",
+				"cn" : "厄運流轉"
 			}
 		}
 	},
@@ -2590,7 +2592,8 @@
 				"en" : "Rampart",
 				"de" : "Schutzwall",
 				"fr" : "Rempart",
-				"jp" : "ランパート"
+				"jp" : "ランパート",
+			    "cn" : "鐵壁"
 			}
 		}
 	},
@@ -7708,7 +7711,8 @@
 				"en" : "Gluttony",
 				"de" : "Völlerei",
 				"fr" : "Gloutonnerie",
-				"jp" : "グラトニー"
+				"jp" : "グラトニー",
+				"cn" : "暴食"
 			}
 		}
 	},
@@ -7830,7 +7834,8 @@
 				"en" : "Expiacion",
 				"de" : "Expiacion",
 				"fr" : "Expiation",
-				"jp" : "エクスピアシオン"
+				"jp" : "エクスピアシオン",
+				"cn" : "償贖劍"
 			}
 		}
 	},

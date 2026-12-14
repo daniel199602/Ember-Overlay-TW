@@ -12,6 +12,9 @@ import Export from "./Settings/Export";
 import About from "./Settings/About";
 import Streamers from "./Settings/Streamers";
 import Donate from "./Settings/Donate";
+import DebuffSettings from "./Settings/DebuffSettings";
+import SoundLibrary from "./Settings/SoundLibrary";
+import ChineseNames from "./Settings/ChineseNames";
 
 import "./../styles/components/settings/settings-theme.less";
 
@@ -71,6 +74,9 @@ class Settings extends React.Component {
 									<NavLink to={base_url + "/about"} className='item'>{LocalizationService.getSettingsSectionText("about")}</NavLink>
 									<NavLink to={base_url + "/streamers"} className='streamers item'>{streamer_text}</NavLink>
 									<NavLink to={base_url + "/donate"} className='item'>Donate</NavLink>
+									{this.props.mode === "spells" && <NavLink to={base_url + "/debuff-display"} className='item'>Debuff 監控</NavLink>}
+									<NavLink to={base_url + "/sound-library"} className='item'>自訂音效庫</NavLink>
+									<NavLink to={base_url + "/chinese-names"} className='item'>中文名稱</NavLink>
 								</Menu>
 							</Grid.Column>
 							<Grid.Column width={13} id='settings-screen'>
@@ -82,6 +88,9 @@ class Settings extends React.Component {
 								<Route path={base_url + "/about"} component={About}/>
 								<Route path={base_url + "/streamers"} render={() => <Streamers streamers={streamers} type={stream_type}/>}/>
 								<Route path={base_url + "/donate"} component={Donate}/>
+								<Route path={base_url + "/debuff-display"} render={() => <DebuffSettings layout={this.props.layout} builder={this.props.builder}/>}/>
+								<Route path={base_url + "/sound-library"} render={() => <SoundLibrary skills={this.props.skills} useTTS={this.props.useTTS} dots={this.props.dots} debuffs={this.props.debuffs}/>}/>
+								<Route path={base_url + "/chinese-names"} component={ChineseNames}/>
 							</Grid.Column>
 						</Grid.Row>
 					</Grid>
@@ -93,6 +102,12 @@ class Settings extends React.Component {
 
 const mapStateToProps = state => ({
 	language : state.settings.interface.language,
+	layout   : state.settings.spells_mode.layout,
+	builder  : state.settings.spells_mode.ui.use,
+	skills   : state.settings.spells_mode.spells,
+	useTTS   : state.settings.spells_mode.use_tts,
+	dots     : state.settings.spells_mode.dots,
+	debuffs  : state.settings.spells_mode.debuffs,
 	mode     : state.internal.mode,
 });
 

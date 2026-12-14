@@ -45,7 +45,7 @@
         "sortablejs": "^1.10.2"
     },
     "scripts": {
-        "copy:changelog": "cp CHANGELOG.md public/logs/",
+        "copy:changelog": "node -e \"require('fs').copyFileSync('CHANGELOG.md', 'public/logs/CHANGELOG.md')\"",
         "prestart": "npm run copy:changelog",
         "start": "env-cmd -e default,development craco start",
         "prebuild:development": "npm run copy:changelog",

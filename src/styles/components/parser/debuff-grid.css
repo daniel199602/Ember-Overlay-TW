@@ -1,0 +1,183 @@
+/* 設定頁與戰鬥畫面共用。所有樣式限定在 Debuff 區內，不改原版 .spell-grid。 */
+.db-grid {
+	--hue: #53c7d4;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--gap);
+	padding: 14px 12px;
+	box-sizing: border-box;
+	font: bold 14px "Segoe UI", "Microsoft JhengHei", sans-serif;
+	color: white;
+	text-shadow: 1px 1px 2px #000, -1px -1px 2px #000, 0 0 5px #000;
+}
+.db-group { position: relative; min-width: 0; max-width: 100%; width: fit-content; }
+#root-inner.right .db-group { justify-self: end; }
+.db-layout-normal .db-group { width: 100%; max-width: 340px; }
+.db-cancellable { padding-right: 32px; box-sizing: border-box; }
+.db-name {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	gap: 8px;
+	font-size: 15px;
+	color: #fff2d5;
+	letter-spacing: .5px;
+}
+.db-name span, .db-effect { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.db-name small { flex: none; color: #ddd; font-size: 12px; }
+.db-name:before { content: ""; flex: none; width: 7px; height: 7px; background: #ffd595; transform: rotate(45deg); box-shadow: 0 0 7px #ffb040; }
+.db-layout-normal .db-name { margin-bottom: 7px; }
+.db-layout-normal .db-name:after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg,#f6cd8e9c,transparent); }
+.db-grid .db-remove {
+	position: absolute;
+	right: 0;
+	cursor: pointer;
+	width: 30px;
+	height: 30px;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+	color: white;
+	background: #151721ce;
+	border: 0;
+	border-radius: 4px;
+	font-size: 17px;
+	padding: 0;
+}
+/* 讓圖標和按鈕之間有連續的半透明底，避免跨越全透明像素時失去滑鼠事件。
+   游標短暫離列仍保留可點擊的按鈕，進入按鈕時立即取消隱藏。 */
+.db-cancellable { min-height: 30px; border-radius: 5px; }
+.db-cancellable:hover, .db-cancellable:focus-within { background: rgba(16,24,35,.22); }
+.db-grid .db-hover {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .1s .5s, visibility 0s .6s;
+}
+.db-cancellable:hover .db-hover,
+.db-cancellable:focus-within .db-hover,
+.db-grid .db-hover:hover {
+	opacity: 1;
+	visibility: visible;
+	transition: none;
+}
+.db-grid .db-remove:hover, .db-grid .db-remove:focus {
+	background: #ab3547;
+	box-shadow: inset 0 0 0 1px #ffc8cc;
+}
+.db-items { display: flex; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.db-layout-normal .db-items { flex-direction: column; }
+.db-item { display: flex; align-items: center; min-width: 0; gap: 5px; }
+.db-icon {
+	box-sizing: border-box;
+	width: var(--size);
+	height: var(--size);
+	flex: none;
+	position: relative;
+	border: 1px solid #f1d6a99e;
+	background: #0b0c12;
+	border-radius: 13%;
+	box-shadow: 0 2px 5px #0009;
+}
+.db-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.db-strip {
+	position: relative;
+	display: flex;
+	flex: 1;
+	isolation: isolate;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 9px;
+	min-width: 0;
+	height: calc(var(--size) * .78);
+	border-radius: 4px;
+	border: 1px solid #d4dcec57;
+	background: linear-gradient(#131824dc,#060a10dd);
+	box-shadow: 0 2px 5px #0008;
+	overflow: hidden;
+}
+.db-strip:before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(#ffffff49,transparent 42%,#0003), var(--hue);
+	opacity: .66;
+	transform: scaleX(var(--ratio));
+	transform-origin: left;
+}
+.db-time { flex: none; font-size: min(19px,calc(var(--size) * .48)); font-variant-numeric: tabular-nums; }
+.db-grid:not(.db-layout-normal) .db-group { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.db-grid:not(.db-layout-normal) .db-name { min-width: 94px; max-width: 12em; }
+.db-layout-compact .db-strip { flex: none; width: 55px; justify-content: center; padding: 0; }
+.db-icon .db-time { position: absolute; inset: 0; display: grid; place-items: center; background: #0005; border-radius: inherit; font-size: calc(var(--size) * .44); }
+.db-idle { filter: grayscale(1); opacity: .68; }
+.db-warn { --hue: var(--warn); --radius: 10px; --speed: 1.6s; }
+.db-urgent { --hue: var(--urgent); --radius: 20px; --speed: .85s; }
+.db-expired { --hue: var(--expired); --radius: 25px; --speed: 1.1s; }
+.db-item:not(.db-normal):not(.db-idle) .db-time { text-shadow: 0 0 7px var(--hue), 1px 1px 2px black; }
+.db-item:not(.db-normal):not(.db-idle) .db-strip { border-color: var(--hue); box-shadow: inset 0 0 8px var(--hue); }
+/* 僅外圈呼吸。文字與圖標維持可讀，避免對整個圖層套用透明度動畫。 */
+.db-item:not(.db-normal):not(.db-idle) .db-icon:after {
+	content: "";
+	position: absolute;
+	inset: -2px;
+	border-radius: inherit;
+	border: 2px solid var(--hue);
+	box-shadow: 0 0 6px 2px var(--hue), 0 0 var(--radius) 4px var(--hue), inset 0 0 7px var(--hue);
+	opacity: var(--intensity);
+	pointer-events: none;
+}
+.db-breathe .db-item .db-icon:after { animation: db-breathe var(--speed) ease-in-out infinite alternate; }
+@keyframes db-breathe {
+	from { opacity: calc(var(--intensity) * .62); }
+	to { opacity: var(--intensity); }
+}
+.db-tools { padding: 5px; font: 12px/1.5 sans-serif; color: white; background: #10121ee8; overflow-wrap: anywhere; }
+.db-tools button { color: white; background: #343843; border: 1px solid #777; border-radius: 3px; cursor: pointer; }
+.db-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(235px,100%),1fr)); gap: 12px 24px; }
+.db-options label { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.db-options select { background: white; color: #172536; padding: 5px; }
+.db-options input[type=range] { max-width: 105px; }
+.db-options input { cursor: pointer; }
+.db-sample { background: linear-gradient(130deg,#172237,#474058 70%,#151724); border-radius: 6px; margin: 14px 0; }
+
+.db-options label.db-check { justify-content: flex-start; }
+.db-options + p { margin-top: 16px; }
+
+/* 模板縮放套用在 body；只抵銷 Debuff 區的倍率，設定試看也使用同一份偏好。 */
+.db-sample .db-grid { zoom: var(--db-scale); }
+#container[data-db-enabled] #inner #content .db-grid {
+	zoom: calc(var(--db-scale) / var(--ember-zoom, 1));
+}
+/* 原版部分主題以內外陰影和偽元素繪製外框，單純移除 border 仍會看見。 */
+body.mode-spells #root-inner #container[data-db-enabled],
+body.mode-spells #root-inner #container[data-db-enabled] #inner {
+	box-shadow: none;
+	background: transparent;
+	border: 0;
+	overflow: visible;
+}
+body.mode-spells #root-inner #container[data-db-enabled]::before,
+body.mode-spells #root-inner #container[data-db-enabled] #inner::before { content: none; }
+#container[data-db-enabled] #inner #content {
+	overflow: visible;
+	min-height: 0;
+}
+
+/* 技能視窗固定顯示兩條低對比斜線，位置不受倒數列高度或鎖定狀態影響。
+   不攔截滑鼠，視窗拖曳與尺寸調整仍由 OverlayPlugin 處理。 */
+body.mode-spells #root-inner::after {
+	content: "";
+	position: fixed;
+	right: 2px;
+	bottom: 2px;
+	width: 11px;
+	height: 11px;
+	background: linear-gradient(135deg,
+		transparent 48%, #fff 49% 55%, transparent 56% 70%,
+		#fff 71% 77%, transparent 78%);
+	filter: drop-shadow(0 1px 1px #000);
+	opacity: .35;
+	pointer-events: none;
+	z-index: 2147483646;
+}

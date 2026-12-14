@@ -16,6 +16,7 @@ import PlayerDetail from "./PlayerDetail";
 import Footer from "./Footer";
 import PlaceholderToggle from "./Placeholder/Toggle";
 import AggroTable from "./AggroTable";
+import MultiTargetPanel from "./MultiTargetPanel";
 import SpellGrid from "./SpellGrid";
 
 import SpellService from "../../services/SpellService";
@@ -281,7 +282,11 @@ class Container extends EmberComponent {
 						} else {
 							const spells = SpellService.filterSpells({}, settings, false);
 
-							content = <SpellGrid key='spell-grid' encounter={encounter} spells={spells} settings={this.props.spells_settings}/>;
+							content = (
+								<MultiTargetPanel dots={settings.dots} debuffs={settings.debuffs} layout={settings.layout} invert={settings.invert_vertical}>
+									<SpellGrid key='spell-grid' encounter={encounter} spells={spells} settings={this.props.spells_settings}/>
+								</MultiTargetPanel>
+							);
 						}
 
 						break;

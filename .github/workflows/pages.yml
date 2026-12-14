@@ -1,0 +1,79 @@
+name: Ember TW Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ember-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm run eslint
+      - name: 執行不依賴私人 ACT 日誌的測試
+        run: |
+          node scripts/debuff-display.test.cjs
+          node scripts/multitarget.test.cjs
+          node scripts/multitarget-alarm.test.cjs
+          node scripts/cooldown-sound.test.cjs
+          node scripts/sound-library.test.cjs
+      - name: 只在建置環境產生公開設定，移除原版分析碼和示範頁
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const repo = process.env.GITHUB_REPOSITORY;
+          const source = 'https://github.com/' + repo + '/tree/' + process.env.GITHUB_SHA;
+          const config = {
+            default: {
+              REACT_APP_ROUTER_BASE: '/',
+              REACT_APP_HTTP_BASE: '/' + repo.split('/')[1],
+              REACT_APP_REDIRECT_URL: 'https://' + process.env.GITHUB_REPOSITORY_OWNER + '.github.io',
+              REACT_APP_VERSION: require('./package.json').version,
+              REACT_APP_GITHUB_URL: source,
+              REACT_APP_CHANGELOG_URL: 'https://github.com/' + repo + '/blob/' + process.env.GITHUB_SHA + '/CHANGELOG.md',
+              REACT_APP_DISCORD_URL: 'https://discord.gg/7Kdpw6C',
+              REACT_APP_AUTHOR_URL: 'https://github.com/GoldenChrysus'
+            },
+            production: {REACT_APP_ENV: 'production', REACT_APP_PAGE_TITLE: 'Ember Overlay TW · 非官方修改版'}
+          };
+          fs.writeFileSync('.env-cmdrc', JSON.stringify(config), {flag:'wx'});
+          const html = fs.readFileSync('public/index.html','utf8').replace(/<script>\s*\(function\(w,d,s,l,i\)[\s\S]*?<\/script>/,'');
+          if (html.includes('googletagmanager.com')) throw Error('請檢查分析碼');
+          fs.writeFileSync('public/index.html', html.replace('</head>', '<link rel="license" href="./LICENSE.txt"><link rel="alternate" href="./NOTICE.txt" title="授權及原始碼"></head>'));
+          fs.writeFileSync('public/NOTICE.txt',fs.readFileSync('pages-draft/NOTICE.md','utf8')+'\n完整對應原始碼 '+source+'\n授權全文 ./LICENSE.txt\n');
+          fs.copyFileSync('LICENSE','public/LICENSE.txt');
+          NODE
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+          GENERATE_SOURCEMAP: 'false'
+      - name: 僅打包網站所需資源
+        run: |
+          mkdir site
+          cp -r build/{index.html,LICENSE.txt,NOTICE.txt,static,img,data,logs,manifest.json,favicon.ico,asset-manifest.json} site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

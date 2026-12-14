@@ -11,6 +11,9 @@
 # production
 /build
 
+# 本機測試包與啟動檔不隨原始碼發布
+/releases/
+
 # misc
 .DS_Store
 .env.local
