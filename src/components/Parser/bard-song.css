@@ -1,0 +1,42 @@
+.bard-song {
+	display: flex;
+	width: fit-content;
+	align-items: center;
+	gap: 6px;
+	margin: 4px;
+	padding: 3px 8px 3px 3px;
+	background: rgba(13, 20, 30, .85);
+	border-radius: 5px;
+	color: white;
+	font: bold 16px/1.2 sans-serif;
+	font-variant-numeric: tabular-nums;
+}
+.bard-song img { width: 32px; height: 32px; border-radius: 4px; }
+.bard-song strong { min-width: 2ch; }
+.bard-song.bard-warning {
+	color: #ffe08a;
+	box-shadow: inset 0 0 0 2px #ffad32, 0 0 5px #ff9900;
+}
+.bard-song.bard-switch {
+	position: relative;
+	isolation: isolate;
+	background: #c17500;
+	color: #171303;
+	text-shadow: none;
+}
+/* 沿用技能 CD 的明暗節奏，只讓黃底與光暈閃動，圖示和秒數保持清晰。 */
+.bard-song.bard-switch::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	border-radius: inherit;
+	background: #fff35c;
+	box-shadow: inset 0 0 0 2px white, 0 0 6px 3px #fff687, 0 0 16px 5px #ffab00;
+	animation: pulsate 2s linear infinite;
+}
+.bard-song.bard-switch strong {
+	transform: scale(1.2);
+	transform-origin: left center;
+}

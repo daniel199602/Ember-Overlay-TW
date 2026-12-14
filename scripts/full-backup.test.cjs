@@ -24,7 +24,7 @@ function device(secret) {
  settings.settings.discord.url=secret;
  cache.setItem("settings_cache",JSON.stringify(settings.settings));
  storage.setItem("history","local-only");
- return {cache,library,storage,settings,keys:{names:"names",effects:"fx",display:"display",cooldowns:"cd"},
+ return {cache,library,storage,settings,keys:{bard:"bard",names:"names",effects:"fx",display:"display",cooldowns:"cd"},
   readCooldowns:()=>JSON.parse(storage.getItem("cd")||"{}"),readEffects:()=>JSON.parse(storage.getItem("fx")||'{"sounds":{}}').sounds};
 }
 function clip(id,volume) {
@@ -41,6 +41,7 @@ function origin(){
  a.library.setItem("one",clip("one",0));a.library.setItem("two",clip("two",97));
  a.storage.setItem("cd",JSON.stringify({default:"one",123:""}));
  a.storage.setItem("fx",JSON.stringify({sounds:{default:"two",2586:"one"}}));
+ a.storage.setItem("bard",JSON.stringify({enabled:true,clip:"two",cut114:11}));
  a.storage.setItem("display",JSON.stringify({enabled:true,scale:95}));
  a.storage.setItem("names",JSON.stringify([{type:"skill",id:"123",en:"Skill",act:"測試"}]));
  return a;
@@ -59,6 +60,7 @@ test("兩個來源之間完整往返，保留音檔 ID、音量、個別選擇�
  assert.equal(b.settings.settings.interface.zoom,130);
  assert.deepEqual(b.settings.settings.spells_mode.dots,["2586"]);
  assert.deepEqual(b.library.keys(),["one","two"]);
+ assert.deepEqual(JSON.parse(b.storage.getItem("bard")),{enabled:true,clip:"two",cut114:11});
  assert.equal(b.library.getItem("one").volume,0);
  assert.deepEqual([...new Uint8Array(await b.library.getItem("two").file.arrayBuffer())],[0,255,97,3]);
  assert.equal(b.storage.getItem("history"),"local-only");

@@ -88,6 +88,22 @@ function validate(data) {
 		check(typeof clip.data === "string" && clip.data.length > 0 && clip.data.length % 4 === 0);
 	}
 
+	if (data.bard !== undefined) {
+		const bard = data.bard;
+		check(object(bard));
+		for (const [key, value] of Object.entries(bard)) {
+			if (["enabled", "combatOnly", "missing"].includes(key)) {
+				check(typeof value === "boolean");
+			} else if (key === "clip") {
+				check(value === "" || ids.has(value));
+			} else if (key === "updated") {
+				check(Number.isFinite(value));
+			} else {
+				check(/^(gap|(cut|lead)(3559|114|116))$/.test(key) && Number.isInteger(value) && value >= 0 && value <= 45);
+			}
+		}
+	}
+
 	for (const choices of [cooldowns, effects]) {
 		check(object(choices));
 		for (const id of Object.values(choices)) {
@@ -149,6 +165,7 @@ export async function snapshot(env) {
 		created    : new Date().toISOString(),
 		settings,
 		clips,
+		bard       : env.keys.bard ? JSON.parse(env.storage.getItem(env.keys.bard) || "{}") : undefined,
 		display    : JSON.parse(env.storage.getItem(env.keys.display) || "{}"),
 		learnNames : env.storage.getItem(env.keys.names + "-enabled") !== "false",
 		names      : JSON.parse(env.storage.getItem(env.keys.names) || "[]"),
@@ -187,6 +204,10 @@ async function apply(env, data, webhook) {
 	storage.setItem(keys.effects, JSON.stringify({ sounds : data.effects, updated : Date.now() }));
 	storage.setItem(keys.names + "-enabled", String(data.learnNames !== false));
 	storage.setItem(keys.names, JSON.stringify(data.names));
+	if (keys.bard) {
+		storage.setItem(keys.bard, JSON.stringify(data.bard || {}));
+	}
+
 	storage.setItem(keys.display, JSON.stringify(data.display));
 	const settings = { ...data.settings, discord : { ...data.settings.discord, url : webhook } };
 	await cache.setItem("settings_cache", JSON.stringify(settings));

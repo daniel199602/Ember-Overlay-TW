@@ -1,3 +1,4 @@
+import { readBard, saveBard } from "../../services/BardSongTracker";
 import t from "../../services/ExtraSettingsText";
 import React from "react";
 import { cooldownKey, readCooldownSounds } from "../../services/CooldownSound";
@@ -111,6 +112,10 @@ class SoundLibrary extends React.Component {
 				});
 			} else {
 				await library.setItem(clip.id, clip);
+			}
+
+			if (readBard().clip === clip.id) {
+				saveBard({ ...readBard(), clip : remove ? "" : clip.id });
 			}
 
 			// 音量更新時也通知面板重新載入共用音檔，刪除只清除相關的配對。

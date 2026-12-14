@@ -16,6 +16,7 @@ const settings=new Map();
 const listeners=new Set();
 const alarm={};
 const cooldown={};
+const bard={};
 const storage={setItem:(k,v)=>settings.set(k,v),getItem:k=>settings.get(k),removeItem:k=>settings.delete(k)};
 require("node:vm").runInNewContext(require("@babel/core").transformFileSync(require.resolve("../src/services/MultiTargetAlarm.js"),{
   babelrc:false,configFile:false,plugins:["@babel/plugin-transform-modules-commonjs"],
@@ -23,9 +24,12 @@ require("node:vm").runInNewContext(require("@babel/core").transformFileSync(requ
 require("node:vm").runInNewContext(require("@babel/core").transformFileSync(require.resolve("../src/services/CooldownSound.js"),{
   babelrc:false,configFile:false,plugins:["@babel/plugin-proposal-class-properties","@babel/plugin-transform-modules-commonjs"],
 }).code,{exports:cooldown,require:()=>store,window:{localStorage:storage}});
+require("node:vm").runInNewContext(require("@babel/core").transformFileSync(require.resolve("../src/services/BardSongTracker.js"),{
+  babelrc:false,configFile:false,plugins:["@babel/plugin-transform-modules-commonjs"],
+}).code,{exports:bard,window:{localStorage:storage,dispatchEvent(){}},Event:class {}});
 require("node:vm").runInNewContext(code,{
   exports: output,
-  require:name=>name.endsWith("ExtraSettingsText")?(text=>text):name.endsWith("CooldownSound")?cooldown:name.endsWith("SoundStore")?store:name.endsWith("MultiTargetAlarm")?alarm:name.endsWith("LocalizationService")?{getEffectName:String,getoGCDSkillName:String}:require(name),
+  require:name=>name.endsWith("BardSongTracker")?bard:name.endsWith("ExtraSettingsText")?(text=>text):name.endsWith("CooldownSound")?cooldown:name.endsWith("SoundStore")?store:name.endsWith("MultiTargetAlarm")?alarm:name.endsWith("LocalizationService")?{getEffectName:String,getoGCDSkillName:String}:require(name),
   window:{
     addEventListener:(_,fn)=>listeners.add(fn),removeEventListener:(_,fn)=>listeners.delete(fn),
     localStorage:{setItem:(k,v)=>settings.set(k,v),getItem:k=>settings.get(k),removeItem:k=>settings.delete(k)},

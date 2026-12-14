@@ -15,6 +15,7 @@ import About from "./Settings/About";
 import Streamers from "./Settings/Streamers";
 import Donate from "./Settings/Donate";
 import DebuffSettings from "./Settings/DebuffSettings";
+import BardSettings from "./Settings/BardSettings";
 import SoundLibrary from "./Settings/SoundLibrary";
 import ChineseNames from "./Settings/ChineseNames";
 
@@ -58,6 +59,7 @@ class Settings extends React.Component {
 			if (section_path === "custom-css") {
 				nav_links.push(
 					this.props.mode === "spells" && <NavLink key='debuff-display' to={base_url + "/debuff-display"} className='item'>{t("Debuff 監控")}</NavLink>,
+					<NavLink key='bard-songs' to={base_url + "/bard-songs"} className='item'>{t("吟遊詩人歌曲監控")}</NavLink>,
 					<NavLink key='sound-library' to={base_url + "/sound-library"} className='item'>{t("自訂音效庫")}</NavLink>,
 					<NavLink key='chinese-names' to={base_url + "/chinese-names"} className='item'>{t("技能名稱管理")}</NavLink>,
 					<NavLink key='backup' to={base_url + "/backup"} className='item'>{t("完整備份與還原")}</NavLink>,
@@ -98,6 +100,7 @@ class Settings extends React.Component {
 								<Route path={base_url + "/streamers"} render={() => <Streamers streamers={streamers} type={stream_type}/>}/>
 								<Route path={base_url + "/donate"} component={Donate}/>
 								<Route path={base_url + "/debuff-display"} render={() => <DebuffSettings layout={this.props.layout} builder={this.props.builder}/>}/>
+								<Route path={base_url + "/bard-songs"} component={BardSettings}/>
 								<Route path={base_url + "/sound-library"} render={() => <SoundLibrary skills={this.props.skills} useTTS={this.props.useTTS} dots={this.props.dots} debuffs={this.props.debuffs}/>}/>
 								<Route path={base_url + "/chinese-names"} component={ChineseNames}/>
 							</Grid.Column>

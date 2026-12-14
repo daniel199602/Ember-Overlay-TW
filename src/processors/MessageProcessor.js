@@ -1,3 +1,4 @@
+import bard from "../services/BardSongTracker";
 import { combatSignal } from "../services/SpellVisibility";
 import EffectNameService from "../services/EffectNameService";
 import store from "../redux/store/index";
@@ -54,6 +55,7 @@ class MessageProcessor {
 		// 260 在原版白名單外，先讀取狀態，不增加 Redux 或 TTS 的事件量。
 		if (type === "LogLine") {
 			combatSignal.read(data);
+			bard.handle(data, store.getState().internal.character_id);
 		}
 
 		// 25、261 等事件不在原版 LogLine 白名單內。旁路讀取，避免額外 dispatch 或改動 TTS。
@@ -94,6 +96,10 @@ class MessageProcessor {
 
 			case "ChangePrimaryPlayer":
 			case "SendCharName":
+				if (Number(type === "ChangePrimaryPlayer" ? data.charID : data.msg.charID) !== Number(store.getState().internal.character_id)) {
+					bard.reset();
+				}
+
 				state_data = {
 					key : [
 						"internal.character_name",
@@ -109,6 +115,7 @@ class MessageProcessor {
 				break;
 
 			case "ChangeZone":
+				bard.reset();
 				state_data = {
 					key   : "internal.current_zone_id",
 					value : data.zoneID,
@@ -138,6 +145,10 @@ class MessageProcessor {
 								combatant.Level,
 							],
 						};
+
+						if (job.abbreviation !== "BRD") {
+							bard.reset();
+						}
 
 						store.dispatch(updateState(state_data));
 						break;

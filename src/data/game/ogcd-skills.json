@@ -482,6 +482,7 @@
 		"pvp" : false,
 		"locales" : {
 			"name" : {
+				"cn" : "賢者的敘事謠",
 				"en" : "Mage's Ballad",
 				"de" : "Ballade des Weisen",
 				"fr" : "Ballade du mage",
@@ -500,6 +501,7 @@
 		"pvp" : false,
 		"locales" : {
 			"name" : {
+				"cn" : "軍神的讚美歌",
 				"en" : "Army's Paeon",
 				"de" : "Hymne der Krieger",
 				"fr" : "Péan martial",
@@ -1321,6 +1323,7 @@
 		"pvp" : false,
 		"locales" : {
 			"name" : {
+				"cn" : "放浪神的小步舞曲",
 				"en" : "the Wanderer's Minuet",
 				"de" : "Menuett des Wanderers",
 				"fr" : "Menuet du Vagabond",

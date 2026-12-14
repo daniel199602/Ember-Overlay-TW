@@ -7,6 +7,7 @@ import store from "../../redux/store";
 import library from "../../services/SoundStore";
 import { cooldownKey, readCooldownSounds } from "../../services/CooldownSound";
 import { soundsKey, readEffectSounds } from "../../services/MultiTargetAlarm";
+import { bardKey } from "../../services/BardSongTracker";
 import { displayKey } from "../../services/DebuffDisplay";
 import { snapshot, pack, unpack, restore, maxBytes, previousKey } from "../../services/FullBackup";
 
@@ -19,7 +20,7 @@ function environment() {
 		storage       : window.localStorage,
 		readCooldowns : readCooldownSounds,
 		readEffects   : readEffectSounds,
-		keys          : { cooldowns : cooldownKey, effects : soundsKey, display : displayKey, names : names.storageKey },
+		keys          : { bard : bardKey, cooldowns : cooldownKey, effects : soundsKey, display : displayKey, names : names.storageKey },
 	};
 }
 

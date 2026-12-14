@@ -16,6 +16,7 @@ import PlayerDetail from "./PlayerDetail";
 import Footer from "./Footer";
 import PlaceholderToggle from "./Placeholder/Toggle";
 import AggroTable from "./AggroTable";
+import BardSongDisplay from "./BardSongDisplay";
 import MultiTargetPanel from "./MultiTargetPanel";
 import SpellGrid from "./SpellGrid";
 
@@ -285,9 +286,12 @@ class Container extends EmberComponent {
 							emptySkills  = Object.keys(spells).length === 0;
 
 							content = (
-								<MultiTargetPanel dots={settings.dots} debuffs={settings.debuffs} layout={settings.layout} invert={settings.invert_vertical}>
-									<SpellGrid key='spell-grid' encounter={encounter} spells={spells} settings={this.props.spells_settings}/>
-								</MultiTargetPanel>
+								<React.Fragment>
+									<BardSongDisplay/>
+									<MultiTargetPanel dots={settings.dots} debuffs={settings.debuffs} layout={settings.layout} invert={settings.invert_vertical}>
+										<SpellGrid key='spell-grid' encounter={encounter} spells={spells} settings={this.props.spells_settings}/>
+									</MultiTargetPanel>
+								</React.Fragment>
 							);
 						}
 

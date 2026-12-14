@@ -1,4 +1,114 @@
 {
+  "吟遊詩人歌曲監控": {
+    "en": "Bard songs",
+    "fr": "Chants de barde",
+    "de": "Bardenlieder",
+    "jp": "吟遊詩人の歌",
+    "kr": "음유시인 노래",
+    "pt": "Canções de bardo",
+    "ru": "Песни барда",
+    "es": "Canciones de bardo",
+    "ua": "Пісні барда"
+  },
+  "啟用歌曲監控": {
+    "en": "Track songs",
+    "fr": "Suivre les chants",
+    "de": "Lieder verfolgen",
+    "jp": "歌を追跡",
+    "kr": "노래 추적",
+    "pt": "Monitorar canções",
+    "ru": "Следить за песнями",
+    "es": "Seguir canciones",
+    "ua": "Відстежувати пісні"
+  },
+  "僅戰鬥中警告": {
+    "en": "Alert only in combat",
+    "fr": "Alerte en combat uniquement",
+    "de": "Nur im Kampf warnen",
+    "jp": "戦闘中のみ警告",
+    "kr": "전투 중에만 알림",
+    "pt": "Alertar só em combate",
+    "ru": "Только в бою",
+    "es": "Avisar solo en combate",
+    "ua": "Лише в бою"
+  },
+  "無歌曲時提醒": {
+    "en": "Alert when no song is active",
+    "fr": "Alerter sans chant",
+    "de": "Ohne Lied warnen",
+    "jp": "歌がない時に警告",
+    "kr": "노래가 없을 때 알림",
+    "pt": "Alertar sem canção",
+    "ru": "Предупреждать без песни",
+    "es": "Avisar sin canción",
+    "ua": "Сповіщати без пісні"
+  },
+  "切歌時剩餘": {
+    "en": "Switch with time left",
+    "fr": "Changer à",
+    "de": "Wechsel bei Restzeit",
+    "jp": "切替時の残り",
+    "kr": "전환 시 남은 시간",
+    "pt": "Trocar quando faltar",
+    "ru": "Смена при остатке",
+    "es": "Cambiar cuando queden",
+    "ua": "Зміна за залишку"
+  },
+  "提前警告": {
+    "en": "Warn earlier by",
+    "fr": "Prévenir avant",
+    "de": "Vorwarnzeit",
+    "jp": "事前警告",
+    "kr": "사전 알림",
+    "pt": "Avisar antes",
+    "ru": "Предупредить за",
+    "es": "Avisar antes",
+    "ua": "Попередити за"
+  },
+  "循環音效": {
+    "en": "Looping sound",
+    "fr": "Son en boucle",
+    "de": "Ton wiederholen",
+    "jp": "繰り返し音",
+    "kr": "반복 소리",
+    "pt": "Som em loop",
+    "ru": "Повтор звука",
+    "es": "Sonido en bucle",
+    "ua": "Повтор звуку"
+  },
+  "播放間隔": {
+    "en": "Pause between plays",
+    "fr": "Pause entre lectures",
+    "de": "Wiedergabepause",
+    "jp": "再生間隔",
+    "kr": "재생 간격",
+    "pt": "Pausa entre sons",
+    "ru": "Пауза между повторами",
+    "es": "Pausa entre sonidos",
+    "ua": "Пауза між повторами"
+  },
+  "無歌曲": {
+    "en": "No song",
+    "fr": "Aucun chant",
+    "de": "Kein Lied",
+    "jp": "歌なし",
+    "kr": "노래 없음",
+    "pt": "Sem canção",
+    "ru": "Нет песни",
+    "es": "Sin canción",
+    "ua": "Немає пісні"
+  },
+  "重試": {
+    "en": "Retry",
+    "fr": "Réessayer",
+    "de": "Erneut versuchen",
+    "jp": "再試行",
+    "kr": "다시 시도",
+    "pt": "Tentar novamente",
+    "ru": "Повторить",
+    "es": "Reintentar",
+    "ua": "Повторити"
+  },
   "戰鬥時自動展開": {
     "en": "Expand on entering combat",
     "fr": "Déployer en combat",
