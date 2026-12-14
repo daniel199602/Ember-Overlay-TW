@@ -7,6 +7,7 @@ const display = import("data:text/javascript;base64," + source.toString("base64"
 test("預設停用且不改動原版技能資料", async () => {
  const {readDisplay,cooldownRows} = await display;
  assert.equal(readDisplay().enabled,false);
+ assert.equal(readDisplay().scale,100);
  const spells = Object.freeze({a:{subtype:"dot"},b:{subtype:"debuff"},c:{subtype:"skill"},d:{subtype:"buff"},e:{subtype:"dot",party:true}});
  assert.deepEqual(Object.keys(cooldownRows(spells)),["c","d","e"]);
  assert.equal(Object.keys(spells).length,5);

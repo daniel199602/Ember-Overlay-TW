@@ -23,6 +23,7 @@ jobs:
       - run: npm run eslint
       - name: 執行不依賴私人 ACT 日誌的測試
         run: |
+          node scripts/full-backup.test.cjs
           node scripts/debuff-display.test.cjs
           node scripts/multitarget.test.cjs
           node scripts/multitarget-alarm.test.cjs

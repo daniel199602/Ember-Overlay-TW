@@ -9,6 +9,7 @@ import TwitchAPIService from "../services/TwitchAPIService";
 
 import Screen from "./Settings/Screen";
 import Export from "./Settings/Export";
+import Backup from "./Settings/Backup";
 import About from "./Settings/About";
 import Streamers from "./Settings/Streamers";
 import Donate from "./Settings/Donate";
@@ -71,6 +72,7 @@ class Settings extends React.Component {
 								<Menu vertical id='settings-menu'>
 									{nav_links}
 									<NavLink to={base_url + "/export"} className='item'>{LocalizationService.getSettingsSectionText("export")}</NavLink>
+									<NavLink to={base_url + "/backup"} className='item'>完整備份與還原</NavLink>
 									<NavLink to={base_url + "/about"} className='item'>{LocalizationService.getSettingsSectionText("about")}</NavLink>
 									<NavLink to={base_url + "/streamers"} className='streamers item'>{streamer_text}</NavLink>
 									<NavLink to={base_url + "/donate"} className='item'>Donate</NavLink>
@@ -85,6 +87,7 @@ class Settings extends React.Component {
 								)}/>
 								{routes}
 								<Route path={base_url + "/export"} component={Export}/>
+								<Route path={base_url + "/backup"} component={Backup}/>
 								<Route path={base_url + "/about"} component={About}/>
 								<Route path={base_url + "/streamers"} render={() => <Streamers streamers={streamers} type={stream_type}/>}/>
 								<Route path={base_url + "/donate"} component={Donate}/>

@@ -3,6 +3,7 @@ export const displayKey = "ember.multitarget.display.v1";
 export const defaults = {
 	enabled     : false,
 	layout      : "normal",
+	scale       : 100,
 	size        : 44,
 	gap         : 18,
 	power       : 90,

@@ -2,7 +2,17 @@ class TabSyncService {
 	storage_key = "redux-local-tab-sync";
 
 	createStorageListener(store) {
-		return () => {
+		return event => {
+			// 只在完整還原完成後重載。寫入音效等其他欄位時，不可重播上一筆 Redux 操作。
+			if (event.key === "ember.tw.restored" && event.newValue) {
+				window.location.reload();
+				return;
+			}
+
+			if (event.key !== this.storage_key) {
+				return;
+			}
+
 			const wrapped_action = JSON.parse(localStorage.getItem(this.storage_key));
 
 			if (!wrapped_action || typeof wrapped_action !== "object" || !wrapped_action.action) {
