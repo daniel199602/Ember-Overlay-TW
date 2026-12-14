@@ -1,3 +1,4 @@
+import t from "../services/ExtraSettingsText";
 import React from "react";
 import { connect } from "react-redux";
 import { HashRouter as Router, Route, Redirect, NavLink } from "react-router-dom";
@@ -56,10 +57,10 @@ class Settings extends React.Component {
 
 			if (section_path === "custom-css") {
 				nav_links.push(
-					this.props.mode === "spells" && <NavLink key='debuff-display' to={base_url + "/debuff-display"} className='item'>Debuff 監控</NavLink>,
-					<NavLink key='sound-library' to={base_url + "/sound-library"} className='item'>自訂音效庫</NavLink>,
-					<NavLink key='chinese-names' to={base_url + "/chinese-names"} className='item'>技能名稱管理</NavLink>,
-					<NavLink key='backup' to={base_url + "/backup"} className='item'>完整備份與還原</NavLink>,
+					this.props.mode === "spells" && <NavLink key='debuff-display' to={base_url + "/debuff-display"} className='item'>{t("Debuff 監控")}</NavLink>,
+					<NavLink key='sound-library' to={base_url + "/sound-library"} className='item'>{t("自訂音效庫")}</NavLink>,
+					<NavLink key='chinese-names' to={base_url + "/chinese-names"} className='item'>{t("技能名稱管理")}</NavLink>,
+					<NavLink key='backup' to={base_url + "/backup"} className='item'>{t("完整備份與還原")}</NavLink>,
 				);
 			}
 

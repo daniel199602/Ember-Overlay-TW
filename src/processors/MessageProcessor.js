@@ -1,3 +1,4 @@
+import { combatSignal } from "../services/SpellVisibility";
 import EffectNameService from "../services/EffectNameService";
 import store from "../redux/store/index";
 import { parseGameData, parseEnmity, parseAggroList, parseParty, parseLogLine, updateState } from "../redux/actions/index";
@@ -48,6 +49,11 @@ class MessageProcessor {
 			].indexOf(type) === -1
 		) {
 			return;
+		}
+
+		// 260 在原版白名單外，先讀取狀態，不增加 Redux 或 TTS 的事件量。
+		if (type === "LogLine") {
+			combatSignal.read(data);
 		}
 
 		// 25、261 等事件不在原版 LogLine 白名單內。旁路讀取，避免額外 dispatch 或改動 TTS。

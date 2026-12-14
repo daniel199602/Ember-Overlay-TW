@@ -73,7 +73,7 @@ class Screen extends React.Component {
 					break;
 
 				default:
-					const new_value = data.value || data.checked;
+					const new_value = data.value === 0 && key_path === "interface.spell_close_delay" ? 0 : data.value || data.checked;
 
 					this.props.new_settings[key_path] = new_value;
 

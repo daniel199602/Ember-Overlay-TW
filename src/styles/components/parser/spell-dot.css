@@ -1,0 +1,43 @@
+/* 保留 22px 點擊區，圖案本身獨立縮放。選單開啟時讓選單在最上層。 */
+.spell-dot {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 40;
+}
+.spell-dot button {
+	display: grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+.spell-dot button::before {
+	content: "";
+	width: var(--dot-size);
+	height: var(--dot-size);
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 25%, #fff7d5, #edb66d 52%, #97613e);
+	box-shadow: 0 0 0 1px #342319, 0 0 3px #000;
+	opacity: var(--dot-opacity);
+}
+.spell-dot[data-hover-only="true"] button::before { opacity: 0; }
+.spell-dot button:hover::before, .spell-dot button:focus::before { opacity: 1; }
+.spell-dot button:focus:not(:focus-visible):not(:hover)::before { opacity: var(--dot-opacity); }
+/* 只隱藏技能容器。右鍵選單在同層外側，收合時仍可操作。 */
+.spell-dot[data-folded="true"] + #root-inner > .react-contextmenu-wrapper,
+.spell-dot[data-folded="true"] + #root-inner::after { display: none !important; }
+
+/* 只移除空白技能區的主題底色與邊框，保留頂部、右鍵選單及獨立 Debuff 列。 */
+body.mode-spells #root-inner #container.empty-skills,
+body.mode-spells #root-inner #container.empty-skills #inner,
+body.mode-spells #root-inner #container.empty-skills #inner #content {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+}
+body.mode-spells #root-inner #container.empty-skills::before,
+body.mode-spells #root-inner #container.empty-skills #inner::before { content: none; }

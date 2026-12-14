@@ -124,6 +124,12 @@ const SettingsSchema = {
 									"stats",
 								],
 							},
+							{ key_path : "interface.spell_auto_open", extraLabel : "戰鬥時自動展開", type : "checkbox", exclude_modes : ["stats"] },
+							{ key_path : "interface.spell_auto_close", extraLabel : "脫戰時自動收合", type : "checkbox", exclude_modes : ["stats"] },
+							{ key_path : "interface.spell_close_delay", extraLabel : "脫戰收合延遲（秒）", type : "slider", exclude_modes : ["stats"], minimum : 0, maximum : 60 },
+							{ key_path : "interface.spell_dot_size", extraLabel : "圓點大小（px）", type : "slider", exclude_modes : ["stats"], minimum : 6, maximum : 16 },
+							{ key_path : "interface.spell_dot_opacity", extraLabel : "圓點不透明度（%）", type : "slider", exclude_modes : ["stats"], minimum : 10, maximum : 100 },
+							{ key_path : "interface.spell_keep_dot", extraLabel : "隱藏頂部時保留圓點", type : "checkbox", exclude_modes : ["stats"] },
 							{
 								key_path      : "interface.auto_hide",
 								type          : "select",

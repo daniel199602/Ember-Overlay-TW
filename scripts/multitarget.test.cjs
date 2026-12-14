@@ -52,8 +52,9 @@ const assert = require('node:assert/strict');
   const code = require('@babel/core').transformFileSync(path.join(__dirname,'../src/processors/MessageProcessor.js'), {
     configFile:false, babelrc:false, plugins:['@babel/plugin-transform-modules-commonjs'],
   }).code;
-  const sent = [], learned = [];
+  const sent = [], learned = [], visibility = [];
   const mocks = {
+    "../services/SpellVisibility":{combatSignal:{read(data){if(data.line[0]==="260")visibility.push(data.line[3])}}},
     '../redux/store/index':{getState:()=>state,dispatch:event=>sent.push(event)},
     '../redux/actions/index':{parseLogLine:event=>event.line[0]},
     '../constants':{},
@@ -65,6 +66,8 @@ const assert = require('node:assert/strict');
   const receive = (...line)=>output.default.processMessage({type:'LogLine',line});
   check('processor preserves Redux filter and forwards death exactly once',()=>{
     tracker.setEnabled(true);
+    receive('260','time','0','1');
+    assert.deepEqual(visibility,['1']);
     receive('26','time','74F','Dia','30',S,'Me',A,'Boss');
     receive('261','time','Change',A,'IsTargetable','False');
     assert.equal(row(A).status,'paused');

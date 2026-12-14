@@ -74,6 +74,7 @@ test("管理頁呈現分類與別名，已開啟的個人及隊伍選單立即�
   const out={};
   new Function("exports","require",source)(out,key=>{
    if(!key.startsWith("."))return key.startsWith("react-simple")||key.startsWith("sortable")?{}:require(key);
+   if(key.endsWith("ExtraSettingsText"))return text=>text;
    if(key.endsWith("EffectNameService"))return s;
    return {getSettingText:()=>"",getSettingsSubsectionText:()=>"測試"};
   });

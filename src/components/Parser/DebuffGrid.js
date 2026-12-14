@@ -1,3 +1,4 @@
+import t from "../../services/ExtraSettingsText";
 import React from "react";
 import { warningLevel } from "../../services/DebuffDisplay";
 import "../../styles/components/parser/debuff-grid.css";
@@ -37,7 +38,7 @@ export default function DebuffGrid({ groups, options, layout, onRemove }) {
 		<div style={style} className={"db-grid db-layout-" + layout + (options.pulse ? " db-breathe" : "")}>
 			{groups.map(group => {
 				const first  = group.rows[0];
-				const status = first.present === false ? "離場" : first.status === "paused" ? "暫停" : first.status === "unknown" ? "未知" : "";
+				const status = first.present === false ? t("離場") : first.status === "paused" ? t("暫停") : first.status === "unknown" ? t("未知") : "";
 				const name   = options.hideSingle && groups.length === 1 ? "" : group.label;
 				return (
 					<div className={onRemove && options.remove !== "hidden" ? "db-group db-cancellable" : "db-group"} key={group.id}>
@@ -48,8 +49,8 @@ export default function DebuffGrid({ groups, options, layout, onRemove }) {
 							{group.rows.map(row => <Effect key={row.key} row={row} layout={layout}/>)}
 						</div>
 						{onRemove && options.remove !== "hidden" && <button type='button'
-							className={"db-remove db-" + options.remove} title={"取消追蹤 " + group.label}
-							aria-label={"取消追蹤 " + group.label} onClick={() => onRemove(group.id)}>×</button>}
+							className={"db-remove db-" + options.remove} title={t("取消追蹤") + " " + group.label}
+							aria-label={t("取消追蹤") + " " + group.label} onClick={() => onRemove(group.id)}>×</button>}
 					</div>
 				);
 			})}

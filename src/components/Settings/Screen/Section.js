@@ -1,3 +1,4 @@
+import t from "../../../services/ExtraSettingsText";
 import names from "../../../services/EffectNameService";
 import React from "react";
 import { Header, Form, Select, Input, TextArea, Checkbox } from "semantic-ui-react";
@@ -86,7 +87,7 @@ class Section extends React.Component {
 
 			let setting;
 
-			const label_text = LocalizationService.getSettingText(setting_data.locale || setting_data.key_path) || "";
+			const label_text = setting_data.extraLabel ? t(setting_data.extraLabel) : LocalizationService.getSettingText(setting_data.locale || setting_data.key_path) || "";
 			let label        = (label_text) ? <label>{label_text}</label> : "";
 			let value        = this.getSettingValue(setting_data);
 

@@ -77,3 +77,9 @@
 		> div:first-of-type { flex: 1 1 145px; }
 	}
 }
+
+// 長語言選項在窄側欄換行，避免遮住右側設定。
+#settings-container #settings-sidebar #settings-menu .item {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}

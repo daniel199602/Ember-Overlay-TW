@@ -1,3 +1,4 @@
+import t from "../../services/ExtraSettingsText";
 import React from "react";
 import { Container } from "semantic-ui-react";
 
@@ -48,9 +49,9 @@ class About extends React.Component {
 					<h2>{LocalizationService.getSettingsSubsectionText("about", 0)}</h2>
 					<p>{reactStringReplace(LocalizationService.getMisc("developer_credit"), "{{developer}}", () => author_link)}</p>
 					<p>
-						Ember-Overlay-TW · 非官方繁體中文修改版（2026-12-14）<br/>
-						原作 <a href='https://github.com/GoldenChrysus/ffxiv-ember-overlay' target='_blank' rel='noopener noreferrer'>Patrick Golden / GoldenChrysus</a>
-						{" · "}<a href='https://github.com/daniel199602/Ember-Overlay-TW' target='_blank' rel='noopener noreferrer'>修改版原始碼與 GPL-3.0-only 授權</a>
+						{t("Ember-Overlay-TW · 非官方繁體中文修改版（2026-12-14）")}<br/>
+						{t("原作")} <a href='https://github.com/GoldenChrysus/ffxiv-ember-overlay' target='_blank' rel='noopener noreferrer'>Patrick Golden / GoldenChrysus</a>
+						{" · "}<a href='https://github.com/daniel199602/Ember-Overlay-TW' target='_blank' rel='noopener noreferrer'>{t("修改版原始碼與 GPL-3.0-only 授權")}</a>
 					</p>
 
 					<h3>Discord</h3>

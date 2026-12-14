@@ -25,7 +25,7 @@ require("node:vm").runInNewContext(require("@babel/core").transformFileSync(requ
 }).code,{exports:cooldown,require:()=>store,window:{localStorage:storage}});
 require("node:vm").runInNewContext(code,{
   exports: output,
-  require: name=>name.endsWith("CooldownSound")?cooldown:name.endsWith("SoundStore")?store:name.endsWith("MultiTargetAlarm")?alarm:name.endsWith("LocalizationService")?{getEffectName:String,getoGCDSkillName:String}:require(name),
+  require:name=>name.endsWith("ExtraSettingsText")?(text=>text):name.endsWith("CooldownSound")?cooldown:name.endsWith("SoundStore")?store:name.endsWith("MultiTargetAlarm")?alarm:name.endsWith("LocalizationService")?{getEffectName:String,getoGCDSkillName:String}:require(name),
   window:{
     addEventListener:(_,fn)=>listeners.add(fn),removeEventListener:(_,fn)=>listeners.delete(fn),
     localStorage:{setItem:(k,v)=>settings.set(k,v),getItem:k=>settings.get(k),removeItem:k=>settings.delete(k)},

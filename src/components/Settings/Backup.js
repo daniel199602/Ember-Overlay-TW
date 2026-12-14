@@ -1,3 +1,4 @@
+import t, { formatTime } from "../../services/ExtraSettingsText";
 import names from "../../services/EffectNameService";
 import React from "react";
 import { Container, Segment, Button, Message } from "semantic-ui-react";
@@ -25,9 +26,9 @@ function environment() {
 function Summary({ data }) {
 	const mode = data.settings.spells_mode;
 	return <div>
-		<p>備份時間 · {new Date(data.created).toLocaleString()}</p>
-		<p>個人技能 {mode.spells.length} · DoT／Debuff {mode.dots.length + mode.debuffs.length} · 技能名稱與別名 {data.names.length} · 音檔 {data.clips.length}</p>
-		{data.clips.length > 0 && <details><summary>查看音檔與音量</summary>
+		<p>{t("備份時間 ·")} {formatTime(data.created)}</p>
+		<p>{t("個人技能")} {mode.spells.length} · DoT／Debuff {mode.dots.length + mode.debuffs.length} {t("· 技能名稱與別名")} {data.names.length} {t("· 音檔")} {data.clips.length}</p>
+		{data.clips.length > 0 && <details><summary>{t("查看音檔與音量")}</summary>
 			{data.clips.map(clip => <div key={clip.id} style={{ overflowWrap : "anywhere" }}>{clip.name} · {clip.volume}%</div>)}
 		</details>}
 	</div>;
@@ -93,10 +94,10 @@ class CopyBackup extends React.Component {
 		const manual     = status === "manual";
 		const style      = manual ? { width : "100%", color : "#172536", userSelect : "text" } : { position : "fixed", top : 0, left : "-9999px", opacity : 0, userSelect : "text" };
 		return <div>
-			<Button primary disabled={status === "pending"} onClick={this.copy}>{status === "pending" ? "複製中…" : "一鍵複製完整備份"}</Button>
-			{status === "done" && <Message positive role='status'>已複製完整備份。到新網址的「完整備份與還原」貼上文字，或貼到文字檔保存。</Message>}
-			{manual && <Message warning role='alert'>瀏覽器不允許自動複製。已選取下方全部文字，請按 Ctrl+C。</Message>}
-			<textarea ref={this.field} readOnly tabIndex={manual ? 0 : -1} aria-hidden={!manual} aria-label='完整備份內容' rows={3} style={style} onClick={event => event.target.select()}/>
+			<Button primary disabled={status === "pending"} onClick={this.copy}>{status === "pending" ? t("複製中…") : t("一鍵複製完整備份")}</Button>
+			{status === "done" && <Message positive role='status'>{t("已複製完整備份。到新網址的「完整備份與還原」貼上文字，或貼到文字檔保存。")}</Message>}
+			{manual && <Message warning role='alert'>{t("瀏覽器不允許自動複製。已選取下方全部文字，請按 Ctrl+C。")}</Message>}
+			<textarea ref={this.field} readOnly tabIndex={manual ? 0 : -1} aria-hidden={!manual} aria-label={t("完整備份內容")} rows={3} style={style} onClick={event => event.target.select()}/>
 		</div>;
 	}
 }
@@ -188,33 +189,33 @@ export default class Backup extends React.Component {
 		const { busy, error, note, result, confirmed, previous } = this.state;
 		return <Container fluid className='section-container sound-library'>
 			<Segment>
-				<h3>完整備份與還原</h3>
-				<p>目前位置 · {window.location.origin}</p>
-				<p>在原本的 ACT 設定視窗建立備份並一鍵複製，再到新網址的 ACT 設定視窗貼上還原。</p>
-				<p>包含主設定、技能名稱與別名、Debuff 顯示、自訂音效、音量和技能配對。保留目的端 Discord Webhook，不搬移戰鬥紀錄與 ACT 視窗位置。</p>
-				<Button primary disabled={busy} onClick={() => this.run(async () => this.preview(await pack(await snapshot(environment())), false))}>建立完整備份</Button>
-				<Button disabled={busy} onClick={() => this.input.current.click()}>匯入舊版 JSON 檔</Button>
+				<h3>{t("完整備份與還原")}</h3>
+				<p>{t("目前位置 ·")} {window.location.origin}</p>
+				<p>{t("在原本的 ACT 設定視窗建立備份並一鍵複製，再到新網址的 ACT 設定視窗貼上還原。")}</p>
+				<p>{t("包含主設定、技能名稱與別名、Debuff 顯示、自訂音效、音量和技能配對。保留目的端 Discord Webhook，不搬移戰鬥紀錄與 ACT 視窗位置。")}</p>
+				<Button primary disabled={busy} onClick={() => this.run(async () => this.preview(await pack(await snapshot(environment())), false))}>{t("建立完整備份")}</Button>
+				<Button disabled={busy} onClick={() => this.input.current.click()}>{t("匯入舊版 JSON 檔")}</Button>
 				<input ref={this.input} hidden type='file' accept='.json,application/json' onChange={this.choose}/>
-				{previous && <Button disabled={busy} onClick={() => this.run(async () => this.preview(await cache.getItem(previousKey), true))}>還原前備份</Button>}
+				{previous && <Button disabled={busy} onClick={() => this.run(async () => this.preview(await cache.getItem(previousKey), true))}>{t("還原前備份")}</Button>}
 				<details style={{ marginTop : 14 }}>
-					<summary>貼上完整備份文字（Ctrl+V）</summary>
-					<textarea aria-label='備份文字' style={{ width : "100%", color : "#172536" }} ref={this.paste} rows={3}/>
-					<Button disabled={busy} onClick={() => this.run(() => this.preview(this.paste.current.value, true))}>檢查並預覽</Button>
+					<summary>{t("貼上完整備份文字（Ctrl+V）")}</summary>
+					<textarea aria-label={t("備份文字")} style={{ width : "100%", color : "#172536" }} ref={this.paste} rows={3}/>
+					<Button disabled={busy} onClick={() => this.run(() => this.preview(this.paste.current.value, true))}>{t("檢查並預覽")}</Button>
 				</details>
-				{busy && <p role='status'>處理中，請勿關閉視窗或修改設定。</p>}
-				{error && <Message negative role='alert'>{error}</Message>}
-				{note && <Message positive role='status'>{note}</Message>}
+				{busy && <p role='status'>{t("處理中，請勿關閉視窗或修改設定。")}</p>}
+				{error && <Message negative role='alert'>{t(error)}</Message>}
+				{note && <Message positive role='status'>{t(note)}</Message>}
 			</Segment>
 			{result && <Segment>
-				<h3>{result.importing ? "還原預覽" : "備份已準備好"}</h3>
+				<h3>{result.importing ? t("還原預覽") : t("備份已準備好")}</h3>
 				<Summary data={result.data}/>
-				<p>備份上限 128 MiB。內容未加密，可能含個人名稱、自訂 CSS 和音檔，請勿公開分享。</p>
+				<p>{t("備份上限 128 MiB。內容未加密，可能含個人名稱、自訂 CSS 和音檔，請勿公開分享。")}</p>
 				<CopyBackup text={result.text}/>
 				{result.importing && <div>
-					<p>{!result.data.clips.length && "這份備份沒有音檔，還原後音效庫會是空的。"}請在非戰鬥時操作，關閉其他設定視窗。還原會取代目前設定及整個音效庫，並重新載入同網址的 Overlay。只保留最近一次還原前的備份。</p>
-					<label><input type='checkbox' checked={confirmed} onChange={e => this.setState({ confirmed : e.target.checked })}/> 我信任此備份，並同意取代目前資料</label>
-					<div style={{ marginTop : 12 }}><Button primary disabled={!confirmed || busy} onClick={this.apply}>確認還原</Button>
-						<Button onClick={() => this.setState({ result : null, confirmed : false })}>取消</Button></div>
+					<p>{!result.data.clips.length && t("這份備份沒有音檔，還原後音效庫會是空的。")}{t("請在非戰鬥時操作，關閉其他設定視窗。還原會取代目前設定及整個音效庫，並重新載入同網址的 Overlay。只保留最近一次還原前的備份。")}</p>
+					<label><input type='checkbox' checked={confirmed} onChange={e => this.setState({ confirmed : e.target.checked })}/> {t("我信任此備份，並同意取代目前資料")}</label>
+					<div style={{ marginTop : 12 }}><Button primary disabled={!confirmed || busy} onClick={this.apply}>{t("確認還原")}</Button>
+						<Button onClick={() => this.setState({ result : null, confirmed : false })}>{t("取消")}</Button></div>
 				</div>}
 			</Segment>}
 		</Container>;

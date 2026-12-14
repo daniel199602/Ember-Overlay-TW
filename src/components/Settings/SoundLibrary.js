@@ -1,3 +1,4 @@
+import t from "../../services/ExtraSettingsText";
 import React from "react";
 import { cooldownKey, readCooldownSounds } from "../../services/CooldownSound";
 import library from "../../services/SoundStore";
@@ -217,8 +218,8 @@ class SoundLibrary extends React.Component {
 							this.changeCooldown(change);
 						}
 					}}>
-					{!shared && <option value='inherit'>跟隨共用設定</option>}
-					<option value=''>{effect ? "不提醒" : "原版 TTS 語音"}</option>
+					{!shared && <option value='inherit'>{t("跟隨共用設定")}</option>}
+					<option value=''>{effect ? t("不提醒") : t("原版 TTS 語音")}</option>
 					{clips.map((clip, index) => <option key={clip.id} value={clip.id}>{index + 1}. {clip.name}（{clip.volume}%）</option>)}
 				</select>
 			</label>
@@ -230,33 +231,33 @@ class SoundLibrary extends React.Component {
 		const ids                                      = [...new Set([...(this.props.dots || []), ...(this.props.debuffs || [])].map(Number))];
 		return (
 			<Container fluid className='section-container sound-library'>
-				<h2>自訂音效庫</h2>
+				<h2>{t("自訂音效庫")}</h2>
 				<Segment>
-					<h3>冷卻監控音效</h3>
-					<p>技能冷卻時，依照 TTS 設定的時機播放一次。</p>
-					{!this.props.useTTS && <Message warning>目前個人技能 TTS 已關閉，請先在技能設定開啟。</Message>}
-					{this.soundSelect("default", "共用設定")}
-					{(this.props.skills || []).map(id => this.soundSelect(id, (LocalizationService.getoGCDSkillName(id, "cn") || "技能")))}
+					<h3>{t("冷卻監控音效")}</h3>
+					<p>{t("技能冷卻時，依照 TTS 設定的時機播放一次。")}</p>
+					{!this.props.useTTS && <Message warning>{t("目前個人技能 TTS 已關閉，請先在技能設定開啟。")}</Message>}
+					{this.soundSelect("default", t("共用設定"))}
+					{(this.props.skills || []).map(id => this.soundSelect(id, (LocalizationService.getoGCDSkillName(id) || t("技能"))))}
 				</Segment>
 				<Segment>
-					<h3>Debuff 音效</h3>
-					<p>啟用多目標追蹤後，DoT 或 Debuff 剩 5 秒時開始循環播放，補上效果後停止。</p>
-					{this.soundSelect("default", "共用設定", true)}
-					{!ids.length && <p>請先在技能設定加入要追蹤的 DoT 或 Debuff。</p>}
-					{ids.map(id => this.soundSelect(id, (LocalizationService.getEffectName(id, "cn") || "效果"), true))}
+					<h3>{t("Debuff 音效")}</h3>
+					<p>{t("啟用多目標追蹤後，DoT 或 Debuff 剩 5 秒時開始循環播放，補上效果後停止。")}</p>
+					{this.soundSelect("default", t("共用設定"), true)}
+					{!ids.length && <p>{t("請先在技能設定加入要追蹤的 DoT 或 Debuff。")}</p>}
+					{ids.map(id => this.soundSelect(id, (LocalizationService.getEffectName(id) || t("效果")), true))}
 				</Segment>
 				<Segment>
-					<h3>音檔管理</h3>
-					<p>音檔保存在此瀏覽器。清除網站資料會移除音檔和設定。</p>
-					<label>加入音檔（MP3、WAV、OGG、M4A） <input disabled={busy} type='file' accept='.mp3,.wav,.ogg,.m4a' onChange={event => this.upload(event.target)}/></label>
+					<h3>{t("音檔管理")}</h3>
+					<p>{t("音檔保存在此瀏覽器。清除網站資料會移除音檔和設定。")}</p>
+					<label>{t("加入音檔（MP3、WAV、OGG、M4A）")} <input disabled={busy} type='file' accept='.mp3,.wav,.ogg,.m4a' onChange={event => this.upload(event.target)}/></label>
 				</Segment>
-				{error && <Message negative>{error}</Message>}
-				{!busy && !clips.length && <p>尚未加入音效。</p>}
+				{error && <Message negative>{t(error)}</Message>}
+				{!busy && !clips.length && <p>{t("尚未加入音效。")}</p>}
 				{clips.map((clip, index) => (
 					<Segment key={clip.id}>
 						<h4 style={{ overflowWrap : "anywhere" }}>{index + 1}. {clip.name} · {Math.ceil(clip.file.size / 1024)} KB</h4>
-						<Button size='small' disabled={busy} onClick={() => this.preview(clip)}>{playing === clip.id ? "停止" : "試聽"}</Button>
-						<label> 音量 <input type='range' min='0' max='100' disabled={busy} value={this.state.editing === clip.id ? this.state.volume : clip.volume}
+						<Button size='small' disabled={busy} onClick={() => this.preview(clip)}>{playing === clip.id ? t("停止") : t("試聽")}</Button>
+						<label> {t("音量")} <input type='range' min='0' max='100' disabled={busy} value={this.state.editing === clip.id ? this.state.volume : clip.volume}
 							onChange={event => {
 								const volume = Number(event.target.value);
 								if (this.audio && playing === clip.id) {
@@ -271,11 +272,11 @@ class SoundLibrary extends React.Component {
 						{this.state.editing === clip.id ? this.state.volume : clip.volume}% </label>
 						{pending === clip.id ? (
 							<React.Fragment>
-								確定刪除此音效？
-								<Button negative size='small' disabled={busy} onClick={() => this.save(clip, true)}>確認刪除</Button>
-								<Button size='small' onClick={() => this.setState({ pending : null })}>取消</Button>
+								{t("確定刪除此音效？")}
+								<Button negative size='small' disabled={busy} onClick={() => this.save(clip, true)}>{t("確認刪除")}</Button>
+								<Button size='small' onClick={() => this.setState({ pending : null })}>{t("取消")}</Button>
 							</React.Fragment>
-						) : <Button size='small' disabled={busy} onClick={() => this.setState({ pending : clip.id })}>刪除</Button>}
+						) : <Button size='small' disabled={busy} onClick={() => this.setState({ pending : clip.id })}>{t("刪除")}</Button>}
 					</Segment>
 				))}
 			</Container>

@@ -1,3 +1,4 @@
+import SpellDot from "./Parser/SpellDot";
 import React from "react";
 import { connect } from "react-redux";
 
@@ -29,8 +30,14 @@ class Parser extends React.Component {
 		this.setState({
 			visible : true,
 		});
+	}
 
-		setInterval(this.processAutoHide.bind(this), 2000);
+	componentDidMount() {
+		this.hideTimer = setInterval(this.processAutoHide.bind(this), 2000);
+	}
+
+	componentWillUnmount() {
+		clearInterval(this.hideTimer);
 	}
 
 	componentDidUpdate() {
@@ -87,7 +94,7 @@ class Parser extends React.Component {
 		const zoom             = this.props.zoom / 100;
 		const font_size        = (14 * (this.props.text_scale / 100));
 		const context_zoom     = 1 / zoom;
-		const display          = (this.state.visible) ? "block" : "none";
+		const display          = (is_spells || this.state.visible) ? "block" : "none";
 		const max_width        = (this.props.footer_dps) ? "325" : "0";
 		const setting_style    = `
 			html {
@@ -148,10 +155,12 @@ class Parser extends React.Component {
 					{setting_style}
 					{this.props.css}
 				</style>
-				<Placeholder location='top_left' theme={this.props.theme}/>
-				<Placeholder location='top_right' theme={this.props.theme}/>
-				<Placeholder location='bottom_left' theme={this.props.theme}/>
-				<Placeholder location='bottom_right' theme={this.props.theme}/>
+				{is_spells ? <SpellDot autoOpen={this.props.autoOpen} autoClose={this.props.autoClose}
+					delay={this.props.delay} size={this.props.dotSize} opacity={this.props.dotOpacity}
+					hiddenBar={this.props.hiddenBar || this.props.using_ui_builder} keep={this.props.keepDot}
+					editing={this.props.editing} language={this.props.language}/> : <React.Fragment>
+					{Object.keys(this.props.toggles).map(location => <Placeholder key={location} location={location} theme={this.props.theme}/>)}
+				</React.Fragment>}
 				<div id='root-inner' key='root-inner' className={root_inner_classes}>
 					<Container key='container-component'/>
 				</div>
@@ -174,6 +183,15 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const mapStateToProps = state => ({
+	autoOpen                 : state.settings.interface.spell_auto_open,
+	autoClose                : state.settings.interface.spell_auto_close,
+	delay                    : state.settings.interface.spell_close_delay,
+	dotSize                  : state.settings.interface.spell_dot_size,
+	dotOpacity               : state.settings.interface.spell_dot_opacity,
+	keepDot                  : state.settings.interface.spell_keep_dot,
+	hiddenBar                : state.settings.interface.hide_top_bar,
+	editing                  : state.internal.ui_builder && state.settings.spells_mode.ui.use,
+	language                 : state.settings.interface.language,
 	collapsed                : state.settings.intrinsic.collapsed,
 	collapse_down            : state.settings.interface.collapse_down,
 	viewing                  : state.internal.viewing,

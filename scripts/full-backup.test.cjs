@@ -112,7 +112,7 @@ test("一鍵複製完整文字，拒絕時相容複製，再失敗則全選並�
  const {code}=require("@babel/core").transformFileSync("src/components/Settings/Backup.js",{
   babelrc:false,configFile:false,presets:["@babel/preset-react"],plugins:["@babel/plugin-transform-modules-commonjs","@babel/plugin-proposal-class-properties"]
  });
- const ctx={exports:{},require:name=>name==="react"?require("react"):{},navigator:{},document:{}};
+ const ctx={exports:{},require:name=>name.endsWith("ExtraSettingsText")?(text=>text):name==="react"?require("react"):{},navigator:{},document:{}};
  vm.runInNewContext(code+"\nexports.CopyBackup=CopyBackup;",ctx);
  const text=await (await api).pack(await (await api).snapshot(origin()));
  for(const scenario of ["native","fallback","absent","denied","throws"]){

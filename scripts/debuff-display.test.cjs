@@ -42,7 +42,7 @@ test("三種排版、單目標名稱、暫停和取消追蹤按鈕", async () =>
   babelrc:false,configFile:false,presets:["@babel/preset-react"],plugins:["@babel/plugin-transform-modules-commonjs","@babel/plugin-proposal-class-properties"]
  });
  const exports = {};
- require("node:vm").runInNewContext(code,{exports,require:name=>name==="react"?React:name.endsWith(".css")?{}:model});
+ require("node:vm").runInNewContext(code,{exports,require:name=>name.endsWith("ExtraSettingsText")?(text=>text):name==="react"?React:name.endsWith(".css")?{}:model});
  const row = {key:"1",targetName:"木人",effectName:"死亡烙印",effectId:2586,duration:60,remaining:3};
  const render = layout => renderToStaticMarkup(React.createElement(exports.default,{
   groups:[{id:1,label:"木人",rows:[row]}],layout,options:model.defaults,onRemove:()=>{}
@@ -65,7 +65,7 @@ test("移除外框不修改倍率，卸載後恢復主題", () => {
  const {code} = require("@babel/core").transformFileSync("src/components/Parser/MultiTargetPanel.js",{
   babelrc:false,configFile:false,presets:["@babel/preset-react"],plugins:["@babel/plugin-transform-modules-commonjs","@babel/plugin-proposal-class-properties"]
  });
- const context={exports:{},require:name=>name==="react"?require("react"):{}};
+ const context={exports:{},require:name=>name.endsWith("ExtraSettingsText")?(text=>text):name==="react"?require("react"):{}};
  require("node:vm").runInNewContext(code+"\nexports.Area = SpellArea;",context);
  const area=new context.exports.Area({});
  const attrs=new Map();

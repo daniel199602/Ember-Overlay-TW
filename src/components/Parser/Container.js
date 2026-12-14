@@ -188,6 +188,7 @@ class Container extends EmberComponent {
 		const viewing   = this.props.viewing;
 
 		let content;
+		let emptySkills = false;
 
 		switch (this.props.mode) {
 			case "stats":
@@ -281,6 +282,7 @@ class Container extends EmberComponent {
 							}
 						} else {
 							const spells = SpellService.filterSpells({}, settings, false);
+							emptySkills  = Object.keys(spells).length === 0;
 
 							content = (
 								<MultiTargetPanel dots={settings.dots} debuffs={settings.debuffs} layout={settings.layout} invert={settings.invert_vertical}>
@@ -314,7 +316,7 @@ class Container extends EmberComponent {
 			];
 		}
 
-		const container_classes = [];
+		const container_classes = emptySkills ? ["empty-skills"] : [];
 
 		if (this.props.ui_builder && this.props.spells_settings.ui.use) {
 			container_classes.push("ui-builder-active");
@@ -328,7 +330,7 @@ class Container extends EmberComponent {
 			container_classes.push(this.props.horizontal_alignment || "left");
 		}
 
-		if (Object.values(this.props.toggles).some(x => x)) {
+		if (this.props.mode !== "spells" && Object.values(this.props.toggles).some(x => x)) {
 			container_classes.push("hidden");
 		}
 
@@ -336,10 +338,7 @@ class Container extends EmberComponent {
 			<React.Fragment key='container-fragment'>
 				<ContextMenuTrigger key='right-click-menu' id='right-click-menu' holdToDisplay={-1}>
 					<div id='container' className={container_classes.join(" ")} key='container'>
-						<PlaceholderToggle location='top_left'/>
-						<PlaceholderToggle location='top_right'/>
-						<PlaceholderToggle location='bottom_left'/>
-						<PlaceholderToggle location='bottom_right'/>
+						{this.props.mode !== "spells" && Object.keys(this.props.toggles).map(location => <PlaceholderToggle key={location} location={location}/>)}
 						<div id='inner' key='inner'>
 							{this.getGameState(encounter, active)}
 							<div id='content' key='content'>

@@ -4,55 +4,17 @@ import clone from "lodash.clonedeep";
 import EmberComponent from "../EmberComponent";
 import LocalizationService from "../../services/LocalizationService";
 
-import OverlayInfo from "./PlayerTable/OverlayInfo";
 import Spell from "./SpellGrid/Spell";
 import SpellService from "../../services/SpellService";
 
 class SpellGrid extends EmberComponent {
-	constructor(props) {
-		super(props);
-
-		this.mounted = false;
-		this.state   = {
-			active : false,
-		};
-	}
-
-	componentDidUpdate() {
-		this.determineState();
-	}
-
-	componentDidMount() {
-		this.mounted = true;
-
-		this.determineState();
-	}
-
-	determineState() {
-		if (!this.state.active) {
-			const state = {
-				active : (
-					this.props.from_builder ||
-					(this.props.encounter && Object.keys(this.props.encounter).length) ||
-					Object.keys(this.props.spells).length
-				),
-			};
-
-			if (this.mounted) {
-				this.setState(state);
-			} else {
-				this.state = state;
-			}
-		}
-	}
-
+	// 技能清單為空時保留格線元件，避免載入更新說明或中斷後續計時。
 	render() {
-		const overlay_info = (this.state.active || this.props.hasDebuffs) ? "" : <OverlayInfo mode='spells' settings={this.props.settings}/>;
-		const row_limit    = this.props.settings.spells_per_row;
-		const uuid         = this.props.settings.uuid || "default";
-		const width        = (100 / row_limit);
-		const spells       = this.buildSpells();
-		const style        = `
+		const row_limit = this.props.settings.spells_per_row;
+		const uuid      = this.props.settings.uuid || "default";
+		const width     = (100 / row_limit);
+		const spells    = this.buildSpells();
+		const style     = `
 			#root-inner:not(.right) #container #inner #content .spell-grid[data-key="${uuid}"] .spell-container {
 				width: calc(${width}% - 5px);
 				margin-right: 5px;
@@ -99,7 +61,6 @@ class SpellGrid extends EmberComponent {
 				<div {...props} className={classes.join(" ")} data-key={uuid} ref='spell_grid'>
 					{spells}
 				</div>
-				{overlay_info}
 			</React.Fragment>
 		);
 	}
