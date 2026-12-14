@@ -106,3 +106,37 @@ test("音效儲存事件不重播舊 Redux 指令，完成後只重載一次",()
  handler({key:"ember.tw.restored",newValue:"123"});
  assert.equal(reloads,1);
 });
+
+// 只使用模擬剪貼簿，避免測試覆蓋使用者原本複製的資料。
+test("一鍵複製完整文字，拒絕時相容複製，再失敗則全選並提示",async()=>{
+ const {code}=require("@babel/core").transformFileSync("src/components/Settings/Backup.js",{
+  babelrc:false,configFile:false,presets:["@babel/preset-react"],plugins:["@babel/plugin-transform-modules-commonjs","@babel/plugin-proposal-class-properties"]
+ });
+ const ctx={exports:{},require:name=>name==="react"?require("react"):{},navigator:{},document:{}};
+ vm.runInNewContext(code+"\nexports.CopyBackup=CopyBackup;",ctx);
+ const text=await (await api).pack(await (await api).snapshot(origin()));
+ for(const scenario of ["native","fallback","absent","denied","throws"]){
+  let copied="",selection="";
+  const button=new ctx.exports.CopyBackup({text});
+  button.setState=(patch,after)=>{Object.assign(button.state,patch);if(after)after();};
+  button.field.current={focus(){},select(){selection=this.value;},blur(){}};
+  ctx.navigator.clipboard=scenario==="absent"?undefined:{async writeText(value){
+   if(scenario!=="native")throw Error("blocked");
+   copied=value;
+  }};
+  ctx.document.execCommand=action=>{
+   assert.equal(action,"copy");
+   if(scenario==="throws")throw Error("blocked");
+   if(scenario==="denied")return false;
+   copied=selection;
+   return true;
+  };
+  await button.copy();
+  if(["denied","throws"].includes(scenario)){
+   assert.equal(button.state.status,"manual");assert.equal(selection,text);assert.equal(copied,"");
+  }else{
+   assert.equal(button.state.status,"done");assert.equal(copied,text);
+   assert.equal((await (await api).unpack(copied)).clips.length,2);
+  }
+ }
+});

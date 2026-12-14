@@ -32,16 +32,72 @@ function Summary({ data }) {
 	</div>;
 }
 
-function download(text) {
-	const url  = URL.createObjectURL(new Blob([text], { type : "application/json" }));
-	const a    = document.createElement("a");
-	a.href     = url;
-	a.download = "Ember-TW-" + new Date().toISOString().replace(/[:.]/g, "-") + ".json";
-	document.body.appendChild(a);
-	a.click();
-	a.remove();
-	// 讓內嵌瀏覽器有時間接手下載，之後釋放記憶體。
-	window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+// 先使用瀏覽器的剪貼簿介面。若 ACT 內嵌瀏覽器沒有提供或拒絕寫入，
+// 改用選取範圍複製。兩者都失敗才顯示文字框，直接保留全選狀態。
+class CopyBackup extends React.Component {
+	state = { status : "ready" };
+	field = React.createRef();
+
+	componentWillUnmount() {
+		this.disposed = true;
+	}
+
+	copy = async () => {
+		if (this.state.status === "pending") {
+			return;
+		}
+
+		this.setState({ status : "pending" });
+		let copied = false;
+		try {
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				await navigator.clipboard.writeText(this.props.text);
+				copied = true;
+			}
+		} catch {
+			// 部分內嵌瀏覽器有提供介面，但沒有自動寫入權限。
+		}
+
+		if (this.disposed) {
+			return;
+		}
+
+		if (!copied) {
+			const field = this.field.current;
+			field.value = this.props.text;
+			field.focus();
+			field.select();
+			try {
+				copied = document.execCommand("copy") === true;
+			} catch {
+				copied = false;
+			}
+
+			if (copied) {
+				field.blur();
+				field.value = "";
+			}
+		}
+
+		this.setState({ status : copied ? "done" : "manual" }, () => {
+			if (!copied && this.field.current) {
+				this.field.current.focus();
+				this.field.current.select();
+			}
+		});
+	};
+
+	render() {
+		const { status } = this.state;
+		const manual     = status === "manual";
+		const style      = manual ? { width : "100%", color : "#172536", userSelect : "text" } : { position : "fixed", top : 0, left : "-9999px", opacity : 0, userSelect : "text" };
+		return <div>
+			<Button primary disabled={status === "pending"} onClick={this.copy}>{status === "pending" ? "複製中…" : "一鍵複製完整備份"}</Button>
+			{status === "done" && <Message positive role='status'>已複製完整備份。到新網址的「完整備份與還原」貼上文字，或貼到文字檔保存。</Message>}
+			{manual && <Message warning role='alert'>瀏覽器不允許自動複製。已選取下方全部文字，請按 Ctrl+C。</Message>}
+			<textarea ref={this.field} readOnly tabIndex={manual ? 0 : -1} aria-hidden={!manual} aria-label='完整備份內容' rows={3} style={style} onClick={event => event.target.select()}/>
+		</div>;
+	}
 }
 
 export default class Backup extends React.Component {
@@ -132,14 +188,14 @@ export default class Backup extends React.Component {
 			<Segment>
 				<h3>完整備份與還原</h3>
 				<p>目前位置 · {window.location.origin}</p>
-				<p>在原本的 ACT 設定視窗建立備份，再到新網址的 ACT 設定視窗還原。一般瀏覽器的資料可能不同。</p>
+				<p>在原本的 ACT 設定視窗建立備份並一鍵複製，再到新網址的 ACT 設定視窗貼上還原。</p>
 				<p>包含主設定、中文名稱、Debuff 顯示、自訂音效、音量和技能配對。保留目的端 Discord Webhook，不搬移戰鬥紀錄與 ACT 視窗位置。</p>
 				<Button primary disabled={busy} onClick={() => this.run(async () => this.preview(await pack(await snapshot(environment())), false))}>建立完整備份</Button>
-				<Button disabled={busy} onClick={() => this.input.current.click()}>選擇備份檔</Button>
+				<Button disabled={busy} onClick={() => this.input.current.click()}>匯入舊版 JSON 檔</Button>
 				<input ref={this.input} hidden type='file' accept='.json,application/json' onChange={this.choose}/>
 				{previous && <Button disabled={busy} onClick={() => this.run(async () => this.preview(await cache.getItem(previousKey), true))}>還原前備份</Button>}
 				<details style={{ marginTop : 14 }}>
-					<summary>無法選檔？貼上完整備份文字</summary>
+					<summary>貼上完整備份文字（Ctrl+V）</summary>
 					<textarea aria-label='備份文字' style={{ width : "100%", color : "#172536" }} ref={this.paste} rows={3}/>
 					<Button disabled={busy} onClick={() => this.run(() => this.preview(this.paste.current.value, true))}>檢查並預覽</Button>
 				</details>
@@ -150,11 +206,8 @@ export default class Backup extends React.Component {
 			{result && <Segment>
 				<h3>{result.importing ? "還原預覽" : "備份已準備好"}</h3>
 				<Summary data={result.data}/>
-				<p>單檔上限 128 MiB。檔案未加密，可能含個人名稱、自訂 CSS 和音檔，請勿公開分享。</p>
-				<Button onClick={() => download(result.text)}>下載 JSON 備份檔</Button>
-				<details style={{ marginTop : 12 }}><summary>無法下載？選取文字後按 Ctrl+C 複製</summary>
-					<textarea readOnly aria-label='完整備份內容' rows={3} style={{ width : "100%", color : "#172536", userSelect : "text" }} value={result.text} onFocus={e => e.target.select()} onClick={e => e.target.select()}/>
-				</details>
+				<p>備份上限 128 MiB。內容未加密，可能含個人名稱、自訂 CSS 和音檔，請勿公開分享。</p>
+				<CopyBackup text={result.text}/>
 				{result.importing && <div>
 					<p>{!result.data.clips.length && "這份備份沒有音檔，還原後音效庫會是空的。"}請在非戰鬥時操作，關閉其他設定視窗。還原會取代目前設定及整個音效庫，並重新載入同網址的 Overlay。只保留最近一次還原前的備份。</p>
 					<label><input type='checkbox' checked={confirmed} onChange={e => this.setState({ confirmed : e.target.checked })}/> 我信任此備份，並同意取代目前資料</label>
