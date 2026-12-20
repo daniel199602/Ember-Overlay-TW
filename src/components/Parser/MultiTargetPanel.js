@@ -1,6 +1,7 @@
 import React from "react";
 import MultiTargetAlarm, { soundsKey, readEffectSounds, resolveEffectSounds } from "../../services/MultiTargetAlarm";
 import library from "../../services/SoundStore";
+import playerLife from "../../services/PlayerLife";
 import MultiTargetTracker from "../../services/MultiTargetTracker";
 
 import DebuffGrid from "./DebuffGrid";
@@ -32,6 +33,7 @@ class MultiTargetPanel extends React.Component {
 	// 設定視窗另開，使用同來源的 storage 事件更新音效，平常不輪詢資料庫。
 	componentDidMount() {
 		window.addEventListener("storage", this.onStorage);
+		this.unsubscribeDeath = playerLife.onDeath(() => this.alarm.stop());
 		this.applyOptions(this.state.options);
 	}
 
@@ -111,6 +113,7 @@ class MultiTargetPanel extends React.Component {
 
 	componentWillUnmount() {
 		window.removeEventListener("storage", this.onStorage);
+		this.unsubscribeDeath();
 		this.alarm.reset();
 		clearInterval(this.timer);
 		MultiTargetTracker.setEnabled(false);
@@ -129,7 +132,7 @@ class MultiTargetPanel extends React.Component {
 		MultiTargetTracker.foldExpired(options.foldExpired);
 		MultiTargetTracker.checkTargets(window.OverlayPluginApi);
 		const rows = MultiTargetTracker.snapshot();
-		this.alarm.update(rows, MultiTargetTracker.inCombat);
+		this.alarm.update(playerLife.dead ? [] : rows, MultiTargetTracker.inCombat);
 		// 僅記錄狀態切換，不記錄私人音檔名稱或內容。
 		const sound = this.alarm.error || (this.alarm.audio ? "開始提醒" : "停止提醒");
 		if (sound !== this.lastSound) {

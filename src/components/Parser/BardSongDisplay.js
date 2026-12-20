@@ -2,6 +2,7 @@ import React from "react";
 import { connect } from "react-redux";
 import bard, { bardKey, readBard } from "../../services/BardSongTracker";
 import BardSongAlarm from "../../services/BardSongAlarm";
+import playerLife from "../../services/PlayerLife";
 import { combatSignal } from "../../services/SpellVisibility";
 import library from "../../services/SoundStore";
 import t from "../../services/ExtraSettingsText";
@@ -12,6 +13,7 @@ class BardSongDisplay extends React.Component {
 	alarm = new BardSongAlarm();
 	state = {};
 	componentDidMount() {
+		this.unsubscribeDeath = playerLife.onDeath(() => this.alarm.stop());
 		window.addEventListener("storage", this.configure);
 		window.addEventListener(bardKey, this.configure);
 		this.configure();
@@ -24,6 +26,7 @@ class BardSongDisplay extends React.Component {
 	}
 
 	componentWillUnmount() {
+		this.unsubscribeDeath();
 		window.removeEventListener("storage", this.configure);
 		window.removeEventListener(bardKey, this.configure);
 		this.options = null;
@@ -81,7 +84,7 @@ class BardSongDisplay extends React.Component {
 			this.alarm.stop();
 		}
 
-		this.alarm.update(warning, this.clip, this.options.gap, () => this.setState({ error : true }));
+		this.alarm.update(warning && !playerLife.dead, this.clip, this.options.gap, () => this.setState({ error : true }));
 		const seconds = Math.ceil(left);
 		if (seconds !== this.state.seconds || id !== this.state.id || warning !== this.state.warning) {
 			this.setState({ id, seconds, warning });

@@ -1,4 +1,5 @@
 import bard from "../services/BardSongTracker";
+import playerLife from "../services/PlayerLife";
 import { combatSignal } from "../services/SpellVisibility";
 import EffectNameService from "../services/EffectNameService";
 import store from "../redux/store/index";
@@ -55,7 +56,9 @@ class MessageProcessor {
 		// 260 在原版白名單外，先讀取狀態，不增加 Redux 或 TTS 的事件量。
 		if (type === "LogLine") {
 			combatSignal.read(data);
-			bard.handle(data, store.getState().internal.character_id);
+			const player = store.getState().internal.character_id;
+			playerLife.read(data, player);
+			bard.handle(data, player);
 		}
 
 		// 25、261 等事件不在原版 LogLine 白名單內。旁路讀取，避免額外 dispatch 或改動 TTS。
@@ -97,6 +100,7 @@ class MessageProcessor {
 			case "ChangePrimaryPlayer":
 			case "SendCharName":
 				if (Number(type === "ChangePrimaryPlayer" ? data.charID : data.msg.charID) !== Number(store.getState().internal.character_id)) {
+					playerLife.reset();
 					bard.reset();
 				}
 

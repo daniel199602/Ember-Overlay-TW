@@ -59,6 +59,7 @@ const assert = require('node:assert/strict');
     '../redux/actions/index':{parseLogLine:event=>event.line[0]},
     '../constants':{},
     '../services/MultiTargetTracker':tracker,
+    '../services/PlayerLife':{read(){},reset(){}},
     '../services/BardSongTracker':{handle(){},reset(){}},
     '../services/EffectNameService':{collectLogLine:(event,id)=>learned.push([event.line[0],id])},
   };

@@ -63,6 +63,7 @@ test("實際歌曲元件同步發光、停音及轉職隱藏",async()=>{
 	const render=require("react-dom/server").renderToStaticMarkup;
 	const tracker=await read("BardSongTracker");
 	const alarm=await read("BardSongAlarm");
+	const life=(await read("PlayerLife")).default;
 	const {code}=require("@babel/core").transformFileSync(require.resolve("../src/components/Parser/BardSongDisplay.js"),{
 		configFile:false,babelrc:false,presets:["@babel/preset-react"],
 		plugins:["@babel/plugin-transform-modules-commonjs","@babel/plugin-proposal-class-properties"]
@@ -71,7 +72,7 @@ test("實際歌曲元件同步發光、停音及轉職隱藏",async()=>{
 		react:React,"react-redux":{connect:()=>component=>component},
 		BardSongTracker:{__esModule:true,...tracker,readBard:()=>({...tracker.defaults,enabled:true,clip:"song"})},
 		BardSongAlarm:{__esModule:true,...alarm},
-		SpellVisibility:{combatSignal:{current:true}},
+		PlayerLife:life,SpellVisibility:{combatSignal:{current:true}},
 		SoundStore:{getItem:async()=>({file:new Blob(["clip"]),volume:50})},
 		ExtraSettingsText:text=>text,LocalizationService:{getoGCDSkillName:String}
 	};
@@ -89,6 +90,14 @@ test("實際歌曲元件同步發光、停音及轉職隱藏",async()=>{
 	await new Promise(resolve=>setImmediate(resolve));
 	view.refresh();
 	assert.match(render(view.render()),/bard-warning/);
+	assert.equal(playing,true);
+	life.read({line:["25",new Date().toISOString(),player.toString(16)]},player);
+	assert.equal(playing,false);
+	view.refresh();
+	assert.equal(playing,false);
+	assert.match(render(view.render()),/bard-warning/);
+	life.read({line:["38",new Date().toISOString(),player.toString(16),"","0","12000"]},player);
+	view.refresh();
 	assert.equal(playing,true);
 	const audio=view.alarm.audio;
 	b.end=Date.now()+2000;
